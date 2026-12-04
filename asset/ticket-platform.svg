@@ -1,0 +1,11 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Ticket Sales Platform">
+  <rect width="800" height="600" fill="#1d242d"/>
+  <g fill="#7cf03d" font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="250" y="220" width="300" height="160" rx="12" fill="none" stroke="#7cf03d" stroke-width="3"/>
+    <rect x="270" y="240" width="260" height="40" rx="6" fill="#7cf03d" opacity="0.2"/>
+    <rect x="270" y="300" width="160" height="40" rx="6" fill="#7cf03d" opacity="0.15"/>
+    <rect x="450" y="300" width="80" height="40" rx="6" fill="#7cf03d"/>
+    <text x="400" y="420" font-size="28" font-weight="600">Ticket Platform</text>
+    <text x="400" y="455" font-size="16" fill="#889">Placeholder image</text>
+  </g>
+</svg>

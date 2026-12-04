@@ -89,9 +89,9 @@ a {
 
 .about-page-content {
     display: flex;
-    align-items: center;
-    height: 100vh;
-    padding: 60px 9% 0;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 120px 9% 60px;
     color: #fff;
     visibility: hidden;
     opacity: 0;

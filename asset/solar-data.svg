@@ -1,0 +1,13 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Solar Data Collection">
+  <rect width="800" height="600" fill="#1d242d"/>
+  <g fill="#7cf03d" font-family="system-ui, sans-serif" text-anchor="middle">
+    <polygon points="400,150 580,230 580,370 400,450 220,370 220,230" fill="none" stroke="#7cf03d" stroke-width="3"/>
+    <line x1="400" y1="150" x2="400" y2="450" stroke="#7cf03d" stroke-width="1.5" stroke-dasharray="8,4"/>
+    <line x1="220" y1="230" x2="580" y2="370" stroke="#7cf03d" stroke-width="1.5" stroke-dasharray="8,4"/>
+    <line x1="580" y1="230" x2="220" y2="370" stroke="#7cf03d" stroke-width="1.5" stroke-dasharray="8,4"/>
+    <circle cx="400" cy="300" r="50" fill="none" stroke="#7cf03d" stroke-width="2"/>
+    <circle cx="400" cy="300" r="20" fill="#7cf03d" opacity="0.3"/>
+    <text x="400" y="480" font-size="28" font-weight="600">Solar Data Collection</text>
+    <text x="400" y="515" font-size="16" fill="#889">Placeholder image</text>
+  </g>
+</svg>

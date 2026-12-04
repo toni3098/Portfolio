@@ -5,27 +5,39 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Portfolio Zafitombo Antonio</title>
+    <title data-i18n="about.page_title">About | Portfolio Zafitombo Antonio</title>
     <script src="https://kit.fontawesome.com/a36ef09c1e.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="../css/about.css">
+    <link rel="stylesheet" href="../css/lang.css">
 </head>
 
 <body>
     <nav class="navbar">
         <a href="../index.html" class="logo">Portfolio.</a>
         <ul>
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="portfolio.html">Portfolio</a></li>
-            <li><a href="service.html">Service</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
+            <li class="active"><a href="about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
         </ul>
+
+        <!-- Language switcher -->
+        <div class="lang-switcher" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label data-i18n-aria="lang.label">
+                <i class="fa-solid fa-globe"></i>
+                <i class="fas fa-chevron-down chevron"></i>
+            </button>
+            <div class="lang-menu" role="listbox">
+                <button type="button" class="lang-option is-active" data-lang="fr" role="option" aria-checked="true"><span>Français</span><i class="fas fa-check check"></i></button>
+                <button type="button" class="lang-option" data-lang="en" role="option" aria-checked="false"><span>English</span><i class="fas fa-check check"></i></button>
+            </div>
+        </div>
     </nav>
 
     <section class="about-page-content">
         <div class="about-info">
-            <h2>About <span>me</span></h2>
-            <p>
+            <h2 data-i18n-html="about.title">About <span>me</span></h2>
+            <p data-i18n="about.p1">
             I'm Antonio Zafitombo, a Malagasy developer with a degree in
             Computer Science and Computer Engineering earned in 2025
             at Tomsk State University of Control Systems and Radioelectronics,
@@ -33,14 +45,14 @@
             development, database design and modelisation.
         </p>
 
-        <p>
+        <p data-i18n="about.p2">
             From web platforms and personnel databases to solar-panel data
             collection and hydroxyapatite hardness modeling, my projects
             reflect one ambition: turning complex challenges into useful
             digital solutions.
         </p>
 
-        <p>
+        <p data-i18n="about.p3">
             I'm working toward becoming a full-stack web developer and
             building a technology company in Madagascar — one that serves
             local and international needs while creating opportunities
@@ -50,18 +62,19 @@
             <div class="about-stats">
                 <div class="stat">
                     <h3>7</h3>
-                    <p>Academic &amp; Personal Projects</p>
+                    <p data-i18n="about.stat1">Academic &amp; Personal Projects</p>
                 </div>
                 <div class="stat">
                     <h3>2</h3>
-                    <p>Additional Professional Qualifications</p>
+                    <p data-i18n="about.stat2">Additional Professional Qualifications</p>
                 </div>
             </div>
 
-            <a href="#" class="btn">Download CV</a>
+            <a href="../asset/CV_Antonio_ZAFITOMBO.pdf" class="btn" data-i18n="cv.download" download>Download CV</a>
         </div>
     </section>
 
+    <script src="../i18n.js"></script>
     <script src="../nav.js"></script>
 </body>
 

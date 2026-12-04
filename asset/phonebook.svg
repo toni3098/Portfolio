@@ -1,0 +1,15 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Phonebook Database">
+  <rect width="800" height="600" fill="#1d242d"/>
+  <g fill="#7cf03d" font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="200" y="180" width="400" height="240" rx="12" fill="none" stroke="#7cf03d" stroke-width="3"/>
+    <line x1="230" y1="220" x2="570" y2="220" stroke="#7cf03d" stroke-width="2"/>
+    <rect x="220" y="240" width="150" height="30" rx="4" fill="#7cf03d" opacity="0.2"/>
+    <rect x="430" y="240" width="150" height="30" rx="4" fill="#7cf03d" opacity="0.2"/>
+    <rect x="220" y="290" width="150" height="30" rx="4" fill="#7cf03d" opacity="0.1"/>
+    <rect x="430" y="290" width="150" height="30" rx="4" fill="#7cf03d" opacity="0.1"/>
+    <rect x="220" y="340" width="150" height="30" rx="4" fill="#7cf03d" opacity="0.1"/>
+    <rect x="430" y="340" width="150" height="30" rx="4" fill="#7cf03d" opacity="0.1"/>
+    <text x="400" y="460" font-size="28" font-weight="600">Phonebook Database</text>
+    <text x="400" y="495" font-size="16" fill="#889">Placeholder image</text>
+  </g>
+</svg>

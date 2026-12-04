@@ -5,58 +5,347 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Zafitombo Antonio</title>
-    <script src="https://kit.fontawesome.com/a36ef09c1e.js" crossorigin="anonymous"></script>    
-    <link rel="stylesheet" href="css/home.css">
+    <title data-i18n="home.page_title">Portfolio Antonio Zafitombo</title>
+    <meta name="description" content="Antonio Zafitombo - Full-Stack Developer from Madagascar. React, Next.js, Node.js, Python, COMSOL Multiphysics.">
+    <script src="https://kit.fontawesome.com/a36ef09c1e.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="logo">Portfolio.</a>
-        <ul>
-            <li class="active"><a href="index.html">Home</a></li>
-            <li><a href="nav/about.html">About</a></li>
-            <li><a href="nav/portfolio.html">Portfolio</a></li>
-            <li><a href="nav/service.html">Service</a></li>
-            <li><a href="nav/contact.html">Contact</a></li>
-        </ul>
+    <!-- ==================== NAVBAR (Simplified) ==================== -->
+    <nav class="navbar" aria-label="Main navigation">
+        <a href="#home" class="logo" aria-label="Back to top">Portfolio.</a>
+        <div class="nav-actions">
+            <!-- Language switcher -->
+            <div class="lang-switcher" role="group" aria-label="Language">
+                <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label data-i18n-aria="lang.label">
+                    <i class="fa-solid fa-globe"></i>
+                    <i class="fas fa-chevron-down chevron"></i>
+                </button>
+                <div class="lang-menu" role="listbox">
+                    <button type="button" class="lang-option is-active" data-lang="fr" role="option" aria-checked="true"><span>Français</span><i class="fas fa-check check"></i></button>
+                    <button type="button" class="lang-option" data-lang="en" role="option" aria-checked="false"><span>English</span><i class="fas fa-check check"></i></button>
+                </div>
+            </div>
+        </div>
     </nav>
 
-    <div class="bars-animation">
-        <div class="bar" style="--i:6"></div>
-        <div class="bar" style="--i:5"></div>
-        <div class="bar" style="--i:4"></div>
-        <div class="bar" style="--i:3"></div>
-        <div class="bar" style="--i:2"></div>
-        <div class="bar" style="--i:1"></div>
-    </div>
+    <!-- ==================== PROGRESS BAR ==================== -->
+    <div class="scroll-progress" aria-hidden="true"></div>
 
-    <section class="home">
-        <div class="home-info">
-            <h1>Antonio ZAFITOMBO</h1>
-            <h2>I'm a
-                <span style="--i:1" data-text="Programmer">Programmer</span>
-            </h2>
-            <p>From web interfaces to scientific models, I turn complex challenges into practical digital solutions.
-                Combining skills in Python, web development, and databases, I build with curiosity and purpose.
-                     My vision: create technology in Madagascar that makes an impact beyond borders.</p>
-            <div class="btn-sci">
-                <a href="#" class="btn">Download CV</a>
-                <div class="sci">
-                    <a href="https://github.com/toni3098" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-                    <a href="www.linkedin.com/in/antonio-zafitombo-546069431" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+        <div class="hero-bg" aria-hidden="true">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="grid-pattern"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-text" data-reveal="fade-up">
+                <p class="hero-greeting" data-i18n="hero.greeting">Hello, I'm</p>
+                <h1 id="hero-title" class="hero-name">Antonio <span class="highlight">ZAFITOMBO</span></h1>
+                <h2 class="hero-role" data-i18n-html="hero.role">Full-Stack <span class="rotating-text" data-words='["Developer","Designer","Engineer","Creator"]'></span></h2>
+                <p class="hero-tagline" data-i18n="hero.tagline">Building digital experiences that matter — from Madagascar to the world.</p>
+                <p class="hero-bio" data-i18n="hero.bio">Malagasy developer with a BSc in Computer Science & Engineering from Tomsk State University (Russia). I craft full-stack web applications with React, Next.js, Node.js, and Python — from e-commerce platforms to scientific modeling. Founder of ZyloWeb (4 client projects in 2026). Currently pursuing a Master's in Computer Science while growing my freelance structure.</p>
+
+                <div class="hero-cta" data-reveal="fade-up" data-delay="200">
+                    <a href="asset/CV_Antonio_ZAFITOMBO.pdf" class="btn btn-primary" data-i18n="cv.download" download>
+                        <i class="fas fa-download"></i>
+                        <span>Download CV</span>
+                    </a>
+                    <a href="#contact" class="btn btn-outline" data-i18n="hero.contact_btn">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Get in Touch</span>
+                    </a>
+                </div>
+
+                <div class="hero-social" data-reveal="fade-up" data-delay="300">
+                    <a href="https://github.com/toni3098" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/antonio-zafitombo-546069431" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:antoniozafitombo316@gmail.com" class="social-link" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual" data-reveal="fade-right" data-delay="100">
+                <div class="profile-frame">
+                    <div class="profile-ring"></div>
+                    <div class="profile-ring profile-ring-2"></div>
+                    <div class="profile-image">
+                        <img src="asset/home.png" alt="" data-i18n-alt="home.alt">
+                    </div>
+                    <div class="floating-cards">
+                        <div class="float-card card-1" data-tooltip="React & Next.js">
+                            <i class="fa-brands fa-react"></i>
+                        </div>
+                        <div class="float-card card-2" data-tooltip="Node.js & Python">
+                            <i class="fa-brands fa-node-js"></i>
+                        </div>
+                        <div class="float-card card-3" data-tooltip="COMSOL Multiphysics">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <div class="float-card card-4" data-tooltip="Databases & Cloud">
+                            <i class="fas fa-database"></i>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="home-img">
-            <div class="img-box">
-                <div class="img-item">
-                    <img src="asset/home.png" alt="">
-                </div>
+        <div class="scroll-indicator" data-reveal="fade-up" data-delay="500">
+            <span data-i18n="hero.scroll">Scroll to explore</span>
+            <div class="mouse">
+                <div class="wheel"></div>
             </div>
         </div>
     </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="about" aria-labelledby="about-title">
+        <div class="section-header" data-reveal="fade-up">
+            <h2 id="about-title" class="section-title" data-i18n-html="about.title">About <span>Me</span></h2>
+            <div class="section-divider"><span></span></div>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-text" data-reveal="fade-right">
+                <p data-i18n="about.p1">I'm Antonio Zafitombo, a Malagasy developer with a Bachelor's degree in Computer Science and Computer Engineering (Mention Bien) earned in 2025 at Tomsk State University of Control Systems and Radioelectronics, Russia. My academic path combines programming, software development, web development, database design and systems, and modeling — with 3 specialized certificates from Tomsk University.</p>
+
+                <p data-i18n="about.p2">My experience spans full-stack freelance work (ZyloWeb, 4 client projects in 2026 using React, Next.js, Node.js), a professional internship at Trésorerie Générale Madagascar building a centralized database system (SIGSAT) for treasury operations, a scientific research internship at the Siberian Academy of Sciences modeling hydroxyapatite hardness with COMSOL Multiphysics, and a frontend development internship at IT Academy building a student orientation web service.</p>
+
+                <p data-i18n="about.p3">I'm working toward becoming a full-stack web developer and building a technology company in Madagascar — one that serves local and international needs while creating opportunities for young Malagasy talent. I speak French (B2), English (C1), and Russian (B2).</p>
+            </div>
+
+            <div class="about-sidebar" data-reveal="fade-left">
+                <div class="stats-grid">
+                    <div class="stat-card" data-reveal="scale-up" data-delay="100">
+                        <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                        <div class="stat-value" data-count="4">0</div>
+                        <div class="stat-label" data-i18n="about.stat1">Professional Projects & Internships</div>
+                    </div>
+                    <div class="stat-card" data-reveal="scale-up" data-delay="200">
+                        <div class="stat-icon"><i class="fas fa-certificate"></i></div>
+                        <div class="stat-value" data-count="3">0</div>
+                        <div class="stat-label" data-i18n="about.stat2">Specialized Certifications</div>
+                    </div>
+                    <div class="stat-card" data-reveal="scale-up" data-delay="300">
+                        <div class="stat-icon"><i class="fas fa-globe"></i></div>
+                        <div class="stat-value" data-count="3">0</div>
+                        <div class="stat-label">Languages Spoken</div>
+                    </div>
+                    <div class="stat-card" data-reveal="scale-up" data-delay="400">
+                        <div class="stat-icon"><i class="fas fa-code"></i></div>
+                        <div class="stat-value">10+</div>
+                        <div class="stat-label">Technologies</div>
+                    </div>
+                </div>
+
+                <div class="skills-cloud" data-reveal="fade-up" data-delay="300">
+                    <h3 data-i18n="about.tech_stack">Tech Stack</h3>
+                    <div class="skills-list" id="skills-list"></div>
+                </div>
+
+                <div class="languages-bar" data-reveal="fade-up" data-delay="400">
+                    <h3 data-i18n="about.languages">Languages</h3>
+                    <div class="lang-progress">
+                        <div class="lang-item">
+                            <span class="lang-name">French</span>
+                            <span class="lang-level">B2</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+                        </div>
+                        <div class="lang-item">
+                            <span class="lang-name">English</span>
+                            <span class="lang-level">C1</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 90%"></div></div>
+                        </div>
+                        <div class="lang-item">
+                            <span class="lang-name">Russian</span>
+                            <span class="lang-level">B2</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-cta" data-reveal="fade-up">
+            <a href="asset/CV_Antonio_ZAFITOMBO.pdf" class="btn btn-primary" data-i18n="cv.download" download>
+                <i class="fas fa-file-alt"></i>
+                <span>Download Full CV</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO SECTION ==================== -->
+    <section id="portfolio" class="portfolio" aria-labelledby="portfolio-title">
+        <div class="section-header" data-reveal="fade-up">
+            <h2 id="portfolio-title" class="section-title" data-i18n-html="portfolio.title">My <span>Portfolio</span></h2>
+            <div class="section-divider"><span></span></div>
+        </div>
+
+        <div class="portfolio-filter" data-reveal="fade-up" data-delay="100" role="tablist" aria-label="Project filters">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true" data-i18n="portfolio.filter_all">All</button>
+            <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false" data-i18n="portfolio.filter_web">Web</button>
+            <button type="button" class="filter-btn" data-filter="software" role="tab" aria-selected="false" data-i18n="portfolio.filter_software">Software</button>
+            <button type="button" class="filter-btn" data-filter="modeling" role="tab" aria-selected="false" data-i18n="portfolio.filter_modeling">Modeling</button>
+            <button type="button" class="filter-btn" data-filter="database" role="tab" aria-selected="false" data-i18n="portfolio.filter_database">Database</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-grid" role="tabpanel">
+            <!-- Projects injected by JS -->
+        </div>
+
+        <div class="portfolio-cta" data-reveal="fade-up">
+            <a href="https://github.com/toni3098" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                <i class="fa-brands fa-github"></i>
+                <span data-i18n="portfolio.view_all">View All on GitHub</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+        <div class="contact-bg" aria-hidden="true">
+            <div class="orb orb-4"></div>
+            <div class="orb orb-5"></div>
+        </div>
+
+        <div class="section-header" data-reveal="fade-up">
+            <h2 id="contact-title" class="section-title" data-i18n-html="contact.title">Contactez-moi</h2>
+            <div class="section-divider"><span></span></div>
+        </div>
+
+        <div class="contact-content">
+            <!-- Method Cards Horizontal -->
+            <div class="methods-row" data-reveal="fade-up" data-delay="100">
+                <div class="method-card" data-delay="100">
+                    <div class="method-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="method-content">
+                        <h3 data-i18n="contact.method_email">E-mail</h3>
+                        <a href="mailto:antoniozafitombo316@gmail.com">antoniozafitombo316@gmail.com</a>
+                    </div>
+                </div>
+                <div class="method-card" data-delay="200">
+                    <div class="method-icon"><i class="fas fa-phone"></i></div>
+                    <div class="method-content">
+                        <h3 data-i18n="contact.method_phone">Téléphone</h3>
+                        <a href="tel:+261344347349">+261 34 43 473 49</a>
+                    </div>
+                </div>
+                <div class="method-card" data-delay="300">
+                    <div class="method-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="method-content">
+                        <h3 data-i18n="contact.method_location">Localisation</h3>
+                        <address>Lot VT 29 Ter CA, Ambohipo<br>Antananarivo, Madagascar</address>
+                    </div>
+                </div>
+            </div>
+
+            <!-- "Me contacter" button -->
+            <button type="button" class="contact-trigger" aria-expanded="false" aria-controls="contact-form" data-i18n="contact.trigger" data-reveal="fade-up" data-delay="400">
+                <span class="trigger-text"><i class="fas fa-envelope"></i> Me contacter</span>
+                <i class="fas fa-chevron-down trigger-icon"></i>
+            </button>
+
+            <!-- Suivez-moi centered -->
+            <div class="contact-social" data-reveal="fade-up" data-delay="500">
+                <h3 data-i18n="contact.connect" style="display: inline-block; margin-bottom: 1rem;">Suivez-moi</h3>
+                <div class="social-links" style="justify-content: center; gap: 1.5rem;">
+                    <a href="https://github.com/toni3098" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/antonio-zafitombo-546069431" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:antoniozafitombo316@gmail.com" class="social-btn" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Collapsible contact form -->
+        <div class="contact-form-wrapper" data-reveal="fade-left">
+            <div id="contact-form" class="contact-form" hidden>
+                <form action="mailto:zafitomboantonio007@gmail.com" method="POST" enctype="text/plain" class="form" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" class="form-label" data-i18n="contact.ph_name">Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="name" name="name" placeholder=" " required autocomplete="name">
+                                <span class="input-border"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label" data-i18n="contact.ph_email">Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="email" name="email" placeholder=" " required autocomplete="email">
+                                <span class="input-border"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone" class="form-label" data-i18n="contact.ph_phone">Phone Number</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone input-icon"></i>
+                                <input type="tel" id="phone" name="phone" placeholder=" " autocomplete="tel">
+                                <span class="input-border"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" class="form-label" data-i18n="contact.ph_subject">Subject</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-tag input-icon"></i>
+                                <input type="text" id="subject" name="subject" placeholder=" ">
+                                <span class="input-border"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group form-group-full">
+                        <label for="message" class="form-label" data-i18n="contact.ph_message">Your Message</label>
+                        <div class="input-wrapper textarea-wrapper">
+                            <i class="fas fa-comment input-icon"></i>
+                            <textarea id="message" name="message" rows="6" placeholder=" " required></textarea>
+                            <span class="input-border"></span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit" data-i18n="contact.submit">
+                        <span class="btn-text"><i class="fas fa-paper-plane"></i> Send Message</span>
+                        <span class="btn-loader" aria-hidden="true"><i class="fas fa-spinner fa-spin"></i></span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <p class="footer-copyright">&copy; 2025 Antonio Zafitombo. Built with passion.</p>
+            <div class="footer-links">
+                <a href="#home" data-i18n="nav.home">Home</a>
+                <a href="#about" data-i18n="nav.about">About</a>
+                <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+                <a href="#contact" data-i18n="nav.contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="i18n.js"></script>
+    <script src="main.js"></script>
 </body>
 
 </html>

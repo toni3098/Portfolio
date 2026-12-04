@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Portfolio | Zafitombo Antonio</title>
+    <title data-i18n="portfolio.page_title">Portfolio | Zafitombo Antonio</title>
 
     <script
         src="https://kit.fontawesome.com/a36ef09c1e.js"
@@ -15,6 +14,7 @@
     </script>
 
     <link rel="stylesheet" href="../css/portfolio.css">
+    <link rel="stylesheet" href="../css/lang.css">
 </head>
 
 <body>
@@ -23,19 +23,30 @@
         <a href="../index.html" class="logo">Portfolio.</a>
 
         <ul>
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="portfolio.html" class="active">Portfolio</a></li>
-            <li><a href="service.html">Service</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="portfolio.html" class="active" data-i18n="nav.portfolio">Portfolio</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
         </ul>
+
+        <!-- Language switcher -->
+        <div class="lang-switcher" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label data-i18n-aria="lang.label">
+                <i class="fa-solid fa-globe"></i>
+                <i class="fas fa-chevron-down chevron"></i>
+            </button>
+            <div class="lang-menu" role="listbox">
+                <button type="button" class="lang-option is-active" data-lang="fr" role="option" aria-checked="true"><span>Français</span><i class="fas fa-check check"></i></button>
+                <button type="button" class="lang-option" data-lang="en" role="option" aria-checked="false"><span>English</span><i class="fas fa-check check"></i></button>
+            </div>
+        </div>
     </nav>
 
     <section class="portfolio-page-content">
 
-        <h2>My <span>Portfolio</span></h2>
+        <h2 data-i18n-html="portfolio.title">My <span>Portfolio</span></h2>
 
-        <p class="portfolio-intro">
+        <p class="portfolio-intro" data-i18n="portfolio.intro">
             From web development to scientific modeling, discover
             the projects where I turn ideas into practical solutions.
         </p>
@@ -45,155 +56,155 @@
             <!-- 1. Personal Portfolio -->
             <a href="../index.html"
                class="portfolio-box"
-               aria-label="Explore my personal portfolio"
+               aria-label data-i18n-aria="p1.aria"
                target="_blank">
 
                 <img
                     src="../asset/portfolio-preview.png"
-                    alt="Personal portfolio website preview">
+                    alt data-i18n-alt="p1.alt">
 
                 <div class="portfolio-layer">
-                    <h4>Personal Portfolio</h4>
+                    <h4 data-i18n="p1.title">Personal Portfolio</h4>
 
-                    <p>
+                    <p data-i18n="p1.desc">
                         A personal website showcasing my background,
                         skills, projects, and ambitions as a developer.
                     </p>
 
-                    <span class="project-category">Web Development</span>
+                    <span class="project-category" data-i18n="p1.cat">Web Development</span>
                 </div>
             </a>
 
             <!-- 2. METEOKO Weather Application -->
             <a href="https://meteoko.netlify.app/" target="_blank"
                class="portfolio-box"
-               aria-label="Explore the METEOKO weather application">
+               aria-label data-i18n-aria="p2.aria">
 
                 <img
                     src="../asset/meteoko.png"
-                    alt="METEOKO weather application preview"
-                    onerror="this.onerror=null;this.src='../asset/solar-data.png';">
+                    alt data-i18n-alt="p2.alt"
+                    onerror="this.onerror=null;this.src='../asset/solar-data.svg';">
 
                 <div class="portfolio-layer">
-                    <h4>METEOKO</h4>
+                    <h4 data-i18n="p2.title">METEOKO</h4>
 
-                    <p>
+                    <p data-i18n="p2.desc">
                         A weather web application powered by WeatherAPI.com,
                         providing real-time conditions, forecasts, and
                         weather information through a simple interface.
                     </p>
 
-                    <span class="project-category">Weather API · Frontend</span>
+                    <span class="project-category" data-i18n="p2.cat">Weather API · Frontend</span>
                 </div>
             </a>
 
             <!-- 3. Ticket Sales Platform -->
             <a href="../ticket-platform/index.html"
                class="portfolio-box"
-               aria-label="Explore the ticket sales platform">
+               aria-label data-i18n-aria="p3.aria">
 
                 <img
-                    src="../asset/ticket-platform.png"
-                    alt="Ticket sales platform preview">
+                    src="../asset/ticket-platform.svg"
+                    alt data-i18n-alt="p3.alt">
 
                 <div class="portfolio-layer">
-                    <h4>Ticket Sales Platform</h4>
+                    <h4 data-i18n="p3.title">Ticket Sales Platform</h4>
 
-                    <p>
+                    <p data-i18n="p3.desc">
                         A user-friendly web interface designed to present
                         events and simplify the ticket purchasing experience.
                     </p>
 
-                    <span class="project-category">Frontend Development</span>
+                    <span class="project-category" data-i18n="p3.cat">Frontend Development</span>
                 </div>
             </a>
 
             <!-- 4. Phonebook Database -->
             <a href="../phonebook/index.html"
                class="portfolio-box"
-               aria-label="Explore the phonebook database project">
+               aria-label data-i18n-aria="p4.aria">
 
                 <img
-                    src="../asset/phonebook.png"
-                    alt="Phonebook database diagram">
+                    src="../asset/phonebook.svg"
+                    alt data-i18n-alt="p4.alt">
 
                 <div class="portfolio-layer">
-                    <h4>Phonebook Database</h4>
+                    <h4 data-i18n="p4.title">Phonebook Database</h4>
 
-                    <p>
+                    <p data-i18n="p4.desc">
                         A database design project focused on organizing
                         personnel information and managing employee records.
                     </p>
 
-                    <span class="project-category">Database Design</span>
+                    <span class="project-category" data-i18n="p4.cat">Database Design</span>
                 </div>
             </a>
 
             <!-- 5. Solar Data Collection -->
             <a href="../solar-data/index.html"
                class="portfolio-box"
-               aria-label="Explore the solar data collection project">
+               aria-label data-i18n-aria="p5.aria">
 
                 <img
-                    src="../asset/solar-data.png"
-                    alt="Solar data collection software preview">
+                    src="../asset/solar-data.svg"
+                    alt data-i18n-alt="p5.alt">
 
                 <div class="portfolio-layer">
-                    <h4>Solar Data Collection</h4>
+                    <h4 data-i18n="p5.title">Solar Data Collection</h4>
 
-                    <p>
+                    <p data-i18n="p5.desc">
                         Software developed to collect and visualize
                         MT-5 solar-panel data, connecting programming
                         with a technical application.
                     </p>
 
-                    <span class="project-category">Software Development</span>
+                    <span class="project-category" data-i18n="p5.cat">Software Development</span>
                 </div>
             </a>
 
             <!-- 6. Mug Modeling -->
             <a href="../mug-plugin/index.html"
                class="portfolio-box"
-               aria-label="Explore the mug modeling project">
+               aria-label data-i18n-aria="p6.aria">
 
                 <img
-                    src="../asset/mug-model.png"
-                    alt="Three-dimensional mug model">
+                    src="../asset/mug-model.svg"
+                    alt data-i18n-alt="p6.alt">
 
                 <div class="portfolio-layer">
-                    <h4>Mug Modeling Project</h4>
+                    <h4 data-i18n="p6.title">Mug Modeling Project</h4>
 
-                    <p>
+                    <p data-i18n="p6.desc">
                         A C# software project connected to KOMPAS-3D,
                         combining parameter-based modeling and
                         automated technical design.
                     </p>
 
-                    <span class="project-category">3D Modeling · C#</span>
+                    <span class="project-category" data-i18n="p6.cat">3D Modeling · C#</span>
                 </div>
             </a>
 
             <!-- 7. Hydroxyapatite Modeling -->
             <a href="../hydroxyapatite/index.html"
                class="portfolio-box"
-               aria-label="Explore the hydroxyapatite hardness model">
+               aria-label data-i18n-aria="p7.aria">
 
                 <img
-                    src="../asset/hydroxyapatite-model.png"
-                    alt="Hydroxyapatite hardness modeling results">
+                    src="../asset/hydroxyapatite-model.svg"
+                    alt data-i18n-alt="p7.alt">
 
                 <div class="portfolio-layer">
-                    <h4>Hydroxyapatite Hardness Model</h4>
+                    <h4 data-i18n="p7.title">Hydroxyapatite Hardness Model</h4>
 
-                    <p>
+                    <p data-i18n="p7.desc">
                         A numerical study using COMSOL Multiphysics
                         to investigate the influence of porosity
                         on ceramic hardness through finite element modeling.
                     </p>
 
-                    <span class="project-category">Scientific Modeling · FEM</span>
+                    <span class="project-category" data-i18n="p7.cat">Scientific Modeling · FEM</span>
 
-                    <span class="project-link">
+                    <span class="project-link" data-i18n="portfolio.view">
                         View project <i class="fas fa-arrow-right"></i>
                     </span>
                 </div>
@@ -202,6 +213,7 @@
         </div>
     </section>
 
+    <script src="../i18n.js"></script>
     <script src="../nav.js"></script>
 
 </body>

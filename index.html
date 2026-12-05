@@ -127,45 +127,47 @@
             <div class="section-divider"><span></span></div>
         </div>
 
-        <div class="about-grid">
-            <div class="about-text" data-reveal="fade-right">
+        <div class="about-content">
+            <div class="about-text" data-reveal="fade-up">
                 <p data-i18n="about.p1">I'm Antonio Zafitombo, a Malagasy developer with a Bachelor's degree in Computer Science and Computer Engineering (Mention Bien) earned in 2025 at Tomsk State University of Control Systems and Radioelectronics, Russia. My academic path combines programming, software development, web development, database design and systems, and modeling — with 3 specialized certificates from Tomsk University.</p>
 
                 <p data-i18n="about.p2">My experience spans full-stack freelance work (ZyloWeb, 4 client projects in 2026 using React, Next.js, Node.js), a professional internship at Trésorerie Générale Madagascar building a centralized database system (SIGSAT) for treasury operations, a scientific research internship at the Siberian Academy of Sciences modeling hydroxyapatite hardness with COMSOL Multiphysics, and a frontend development internship at IT Academy building a student orientation web service.</p>
 
-                <p data-i18n="about.p3">I'm working toward becoming a full-stack web developer and building a technology company in Madagascar — one that serves local and international needs while creating opportunities for young Malagasy talent. I speak French (B2), English (C1), and Russian (B2).</p>
+                <p data-i18n="about.p3">I'm working toward becoming a full-stack web developer and building a technology company in Madagascar — one that serves local and international needs while creating opportunities for young Malagasy talent. I speak French (B2), English (B2), and Russian (B2).</p>
             </div>
 
-            <div class="about-sidebar" data-reveal="fade-left">
-                <div class="stats-grid">
-                    <div class="stat-card" data-reveal="scale-up" data-delay="100">
-                        <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
-                        <div class="stat-value" data-count="4">0</div>
-                        <div class="stat-label" data-i18n="about.stat1">Professional Projects & Internships</div>
-                    </div>
-                    <div class="stat-card" data-reveal="scale-up" data-delay="200">
-                        <div class="stat-icon"><i class="fas fa-certificate"></i></div>
-                        <div class="stat-value" data-count="3">0</div>
-                        <div class="stat-label" data-i18n="about.stat2">Specialized Certifications</div>
-                    </div>
-                    <div class="stat-card" data-reveal="scale-up" data-delay="300">
-                        <div class="stat-icon"><i class="fas fa-globe"></i></div>
-                        <div class="stat-value" data-count="3">0</div>
-                        <div class="stat-label" data-i18n="about.stat3">Languages Spoken</div>
-                    </div>
-                    <div class="stat-card" data-reveal="scale-up" data-delay="400">
-                        <div class="stat-icon"><i class="fas fa-code"></i></div>
-                        <div class="stat-value">10+</div>
-                        <div class="stat-label">Technologies</div>
-                    </div>
+            <!-- Stats Grid - Horizontal below text -->
+            <div class="stats-grid" data-reveal="fade-up" data-delay="100">
+                <div class="stat-card" data-reveal="scale-up" data-delay="100">
+                    <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                    <div class="stat-value" data-count="4">0</div>
+                    <div class="stat-label" data-i18n="about.stat1">Professional Projects & Internships</div>
                 </div>
+                <div class="stat-card" data-reveal="scale-up" data-delay="200">
+                    <div class="stat-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="stat-value" data-count="3">0</div>
+                    <div class="stat-label" data-i18n="about.stat2">Specialized Certifications</div>
+                </div>
+                <div class="stat-card" data-reveal="scale-up" data-delay="300">
+                    <div class="stat-icon"><i class="fas fa-globe"></i></div>
+                    <div class="stat-value" data-count="3">0</div>
+                    <div class="stat-label" data-i18n="about.stat3">Languages Spoken</div>
+                </div>
+                <div class="stat-card" data-reveal="scale-up" data-delay="400">
+                    <div class="stat-icon"><i class="fas fa-code"></i></div>
+                    <div class="stat-value">10+</div>
+                    <div class="stat-label">Technologies</div>
+                </div>
+            </div>
 
-                <div class="skills-cloud" data-reveal="fade-up" data-delay="300">
+            <!-- Skills & Languages below stats -->
+            <div class="about-details" data-reveal="fade-up" data-delay="200">
+                <div class="skills-cloud">
                     <h3 data-i18n="about.tech_stack">Tech Stack</h3>
                     <div class="skills-list" id="skills-list"></div>
                 </div>
 
-                <div class="languages-bar" data-reveal="fade-up" data-delay="400">
+                <div class="languages-bar">
                     <h3 data-i18n="about.languages">Languages</h3>
                     <div class="lang-progress">
                         <div class="lang-item">
@@ -175,8 +177,8 @@
                         </div>
                         <div class="lang-item">
                             <span class="lang-name">English</span>
-                            <span class="lang-level">C1</span>
-                            <div class="progress-bar"><div class="progress-fill" style="width: 90%"></div></div>
+                            <span class="lang-level">B2</span>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
                         </div>
                         <div class="lang-item">
                             <span class="lang-name">Russian</span>
@@ -188,7 +190,7 @@
             </div>
         </div>
 
-        <div class="about-cta" data-reveal="fade-up">
+        <div class="about-cta" data-reveal="fade-up" data-delay="300">
             <a href="asset/CV_Antonio_ZAFITOMBO.pdf" class="btn btn-primary" data-i18n="cv.download" download>
                 <i class="fas fa-file-alt"></i>
                 <span>Download Full CV</span>

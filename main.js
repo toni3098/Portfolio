@@ -45,7 +45,8 @@ const projectData = {
             img: 'asset/zyloweb_cover.png',
             altKey: 'p1.alt',
             link: 'https://zyloweb261.cyou',
-            external: true
+            external: true,
+            imgPosition: 'bottom'
         },
         2: {
             titleKey: 'p2.title',
@@ -63,7 +64,8 @@ const projectData = {
             img: 'asset/sequalaband_cover.png',
             altKey: 'p3.alt',
             link: 'https://sequala.bond',
-            external: true
+            external: true,
+            imgPosition: 'bottom'
         },
         4: {
             titleKey: 'p4.title',
@@ -351,7 +353,7 @@ const projectData = {
             return `
             <article class="portfolio-box" data-reveal="fade-up" data-delay="${(index % 6) * 100}" data-filter="${(project.filter || []).join(' ')}">
                 <a href="${link}" ${external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="portfolio-link-wrap">
-                    <img src="${img}" alt="${alt}" data-i18n-alt="${project.altKey || ''}" loading="lazy">
+                    <img src="${img}" alt="${alt}" data-i18n-alt="${project.altKey || ''}" loading="lazy" style="object-position: ${project.imgPosition || 'center'};">
                     <div class="portfolio-layer">
                         <h4 data-i18n="${project.titleKey || ''}">${title}</h4>
                         <p class="description" data-i18n="${project.descKey || ''}">${desc}</p>

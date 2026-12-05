@@ -157,34 +157,36 @@
             title: 'p1.title',
             desc: 'p1.desc',
             cat: 'p1.cat',
-            img: 'asset/portfolio-preview.png',
+            img: 'asset/zyloweb_cover.png',
             alt: 'p1.alt',
             filter: ['web'],
             link: '#home',
-            external: false
+            external: false,
+            onerror: "this.onerror=null;this.src='asset/portfolio-preview.png';"
         },
         {
             id: 2,
             title: 'p2.title',
             desc: 'p2.desc',
             cat: 'p2.cat',
-            img: 'asset/meteoko.png',
+            img: 'asset/sequalaband_cover.png',
             alt: 'p2.alt',
             filter: ['web'],
-            link: 'https://meteoko.netlify.app/',
-            external: true,
-            onerror: "this.onerror=null;this.src='asset/solar-data.svg';"
+            link: '#contact',
+            external: false,
+            onerror: "this.onerror=null;this.src='asset/meteoko.png';"
         },
         {
             id: 3,
             title: 'p3.title',
             desc: 'p3.desc',
             cat: 'p3.cat',
-            img: 'asset/ticket-platform.svg',
+            img: 'asset/sequalaband_cover.png',
             alt: 'p3.alt',
             filter: ['web'],
-            link: 'ticket-platform/index.html',
-            external: false
+            link: '#contact',
+            external: false,
+            onerror: "this.onerror=null;this.src='asset/ticket-platform.svg';"
         },
         {
             id: 4,
@@ -202,22 +204,24 @@
             title: 'p5.title',
             desc: 'p5.desc',
             cat: 'p5.cat',
-            img: 'asset/solar-data.svg',
+            img: 'asset/python_cover.png',
             alt: 'p5.alt',
             filter: ['software'],
             link: 'solar-data/index.html',
-            external: false
+            external: false,
+            onerror: "this.onerror=null;this.src='asset/solar-data.svg';"
         },
         {
             id: 6,
             title: 'p6.title',
             desc: 'p6.desc',
             cat: 'p6.cat',
-            img: 'asset/mug-model.svg',
+            img: 'asset/mug_cover.png',
             alt: 'p6.alt',
             filter: ['modeling', 'software'],
             link: 'mug-plugin/index.html',
-            external: false
+            external: false,
+            onerror: "this.onerror=null;this.src='asset/mug-model.svg';"
         },
         {
             id: 7,
@@ -229,6 +233,18 @@
             filter: ['modeling'],
             link: 'hydroxyapatite/index.html',
             external: false,
+            showLink: true
+        },
+        {
+            id: 8,
+            title: 'p8.title',
+            desc: 'p8.desc',
+            cat: 'p8.cat',
+            img: 'asset/crypto-platform.png',
+            alt: 'p8.alt',
+            filter: ['web'],
+            link: 'https://github.com/toni3098',
+            external: true,
             showLink: true
         }
     ];
@@ -242,13 +258,15 @@
 
         portfolioGrid.innerHTML = filtered.map((project, index) => `
             <article class="portfolio-box" data-reveal="fade-up" data-delay="${(index % 6) * 100}" data-filter="${project.filter.join(' ')}">
-                <img src="${project.img}" alt="" ${project.onerror ? `onerror="${project.onerror}"` : ''}>
-                <div class="portfolio-layer">
-                    <h4 data-i18n="${project.title}">${project.title.replace('.', ' ')}</h4>
-                    <p data-i18n="${project.desc}">${project.desc.replace('.', ' ')}</p>
-                    <span class="project-category" data-i18n="${project.cat}">${project.cat.replace('.', ' ')}</span>
-                    ${project.showLink ? `<span class="project-link" data-i18n="portfolio.view"><i class="fas fa-arrow-right"></i></span>` : ''}
-                </div>
+                <a href="${project.link}" ${project.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="portfolio-link-wrap">
+                    <img src="${project.img}" alt="" ${project.onerror ? `onerror="${project.onerror}"` : ''} data-i18n-alt="${project.alt}">
+                    <div class="portfolio-layer">
+                        <h4 data-i18n="${project.title}">${project.title.replace('.', ' ')}</h4>
+                        <p data-i18n="${project.desc}">${project.desc.replace('.', ' ')}</p>
+                        <span class="project-category" data-i18n="${project.cat}">${project.cat.replace('.', ' ')}</span>
+                        <span class="project-link"><i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </a>
             </article>
         `).join('');
 

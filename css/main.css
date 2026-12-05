@@ -1117,10 +1117,10 @@ html.js [data-reveal].is-visible {
 }
 
 .portfolio-box img {
-    width: 350px;
-    max-width: 45%;
+    width: 480px;
+    max-width: 65%;
     height: auto;
-    min-height: 220px;
+    min-height: 260px;
     object-fit: cover;
     object-position: center;
     border-radius: 0;
@@ -1146,7 +1146,7 @@ html.js [data-reveal].is-visible {
 }
 
 .portfolio-box:hover img {
-    transform: scale(1.01);
+    transform: scale(1.03);
 }
 
 .portfolio-layer {

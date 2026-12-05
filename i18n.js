@@ -162,6 +162,8 @@ const I18N = {
         "project5.screenshot.2.caption": "Linear visualization of temperature evolution",
         "project5.screenshot.3.alt": "Temperature contour map",
         "project5.screenshot.3.caption": "Colored contour map temperature / time / altitude",
+        "project5.screenshot.cover.alt": "Python weather app cover screenshot",
+        "project5.screenshot.cover.caption": "Cover screenshot",
         "project5.tech.python": "Python",
         "project5.tech.python.desc": "Main development language",
         "project5.tech.pyqt5": "PyQt5",
@@ -207,6 +209,8 @@ const I18N = {
         "project6.screenshot.2.caption": "3D mug model automatically generated in KOMPAS-3D",
         "project6.screenshot.3.alt": "Model with lid and saucer",
         "project6.screenshot.3.caption": "Mug with lid and saucer options enabled",
+        "project6.screenshot.cover.alt": "KOMPAS-3D Mug plugin cover screenshot",
+        "project6.screenshot.cover.caption": "Cover screenshot",
         "project6.tech.csharp": "C#",
         "project6.tech.csharp.desc": "Main development language",
         "project6.tech.winforms": "Windows Forms",
@@ -269,6 +273,8 @@ const I18N = {
         "project7.screenshot.3.caption": "Vickers test simulation result - impression stability",
         "project7.screenshot.4.alt": "Numerical vs experimental results comparison",
         "project7.screenshot.4.caption": "Vickers numerical results vs experimental data comparison",
+        "project7.screenshot.cover.alt": "Hydroxyapatite simulation cover screenshot",
+        "project7.screenshot.cover.caption": "Cover screenshot",
         "project7.tech.comsol": "COMSOL Multiphysics",
         "project7.tech.comsol.desc": "Numerical simulation environment",
         "project7.tech.java": "Java",
@@ -442,6 +448,8 @@ const I18N = {
         "project5.screenshot.2.caption": "Visualisation linéaire de l'évolution de la température",
         "project5.screenshot.3.alt": "Carte de contours de température",
         "project5.screenshot.3.caption": "Carte de contours colorée température / temps / altitude",
+        "project5.screenshot.cover.alt": "Capture d'écran couverture application Python météo",
+        "project5.screenshot.cover.caption": "Capture couverture",
         "project5.tech.python": "Python",
         "project5.tech.python.desc": "Langage principal de développement",
         "project5.tech.pyqt5": "PyQt5",
@@ -487,6 +495,8 @@ const I18N = {
         "project6.screenshot.2.caption": "Modèle 3D du mug généré automatiquement dans KOMPAS-3D",
         "project6.screenshot.3.alt": "Modèle avec couvercle et soucoupe",
         "project6.screenshot.3.caption": "Mug avec options couvercle et soucoupe activées",
+        "project6.screenshot.cover.alt": "Capture d'écran couverture plugin KOMPAS-3D Mug",
+        "project6.screenshot.cover.caption": "Capture couverture",
         "project6.tech.csharp": "C#",
         "project6.tech.csharp.desc": "Langage principal de développement",
         "project6.tech.winforms": "Windows Forms",
@@ -549,6 +559,8 @@ const I18N = {
         "project7.screenshot.3.caption": "Résultat de simulation d'essai Vickers - stabilité de l'empreinte",
         "project7.screenshot.4.alt": "Comparaison résultats numériques vs expérimentaux",
         "project7.screenshot.4.caption": "Comparaison résultats numériques Vickers vs données expérimentales",
+        "project7.screenshot.cover.alt": "Capture d'écran couverture simulation hydroxyapatite",
+        "project7.screenshot.cover.caption": "Capture couverture",
         "project7.tech.comsol": "COMSOL Multiphysics",
         "project7.tech.comsol.desc": "Environnement de simulation numérique",
         "project7.tech.java": "Java",
@@ -638,12 +650,38 @@ function translate(lang) {
                 write(el, dict[key]);
             } else {
                 missing.push(key);
+                // Fallback: conserver le contenu original si clé manquante
             }
         });
     };
 
-    fill("data-i18n", (el, value) => { el.textContent = value; });
-    fill("data-i18n-html", (el, value) => { el.innerHTML = value; });
+    // data-i18n : préserver le contenu original en fallback
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key in dict) {
+            // Si c'est une liste (<ul>, <ol>), ne pas remplacer textContent (détruit les <li>)
+            if (el.tagName === 'UL' || el.tagName === 'OL') {
+                // Pour les listes, on ne traduit pas le conteneur, seulement les <li> enfants s'ils ont data-i18n
+                return;
+            }
+            el.textContent = dict[key];
+        } else {
+            missing.push(key);
+            // Fallback: garder le textContent original (ne rien faire)
+        }
+    });
+
+    // data-i18n-html : préserver innerHTML original en fallback
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (key in dict) {
+            el.innerHTML = dict[key];
+        } else {
+            missing.push(key);
+        }
+    });
+
+    // data-i18n-placeholder, alt, aria : fallback silencieux
     fill("data-i18n-placeholder", (el, value) => { el.setAttribute("placeholder", value); });
     fill("data-i18n-alt", (el, value) => { el.setAttribute("alt", value); });
     fill("data-i18n-aria", (el, value) => { el.setAttribute("aria-label", value); });

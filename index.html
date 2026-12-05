@@ -11,6 +11,20 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>
+        @font-face {
+            font-family: 'Poppins';
+            font-style: normal;
+            font-weight: 300 900;
+            src: local('Poppins'), url('https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJfecg.woff2') format('woff2');
+        }
+        /* Apply font-display: swap */
+        .hero-text, .hero-role, .hero-tagline, .hero-bio, .about-text p, .stat-value, .about-sidebar, .skills-list, .lang-progress, .lang-name, .lang-level, .progress-fill, .about-cta, .method-card, .method-content h3, .method-content a, .method-icon, .method-content, .project-header, .project-title, .project-badges, .project-tech-badges, .tech-badge, .portfolio-layer h4, .portfolio-layer p, .portfolio-categories, .project-link, .contact-methods, .method-content h3, .method-content a, .method-icon, .contact-form, .form-label, .input-wrapper, .input-icon, .input-border, .form-group, .form-group-full, .form-row, .form-control, .form-group input, .form-group textarea, .textarea-wrapper, .form-group input:focus, .form-group textarea:focus, .form-group:focus-within .input-icon, .form-group:focus-within .input-border, .btn, .btn-primary, .btn-outline, .btn-submit, .btn-text, .btn-loader, .social-link, .footer-copyright, .footer-social .social-btn, .footer-links a, .back-link, .project-section h2, .section-title, .section-content p, .section-content h3, .objectives-list li, .architecture-list li, .results-list li, .skills-tags li, .test-card h3, .test-card p, .test-icon, .feature-card, .feature-number, .feature-content h3, .feature-content p, .screenshot-item img, .screenshot-item figcaption, .method-step, .step-number, .step-content h3, .step-content p, .tech-name, .tech-desc, .contact-social h3, .social-links a, .footer-copyright, .footer-links a { font-family: 'Poppins', sans-serif !important; }
+    </style>
+    <script>
+        // Progressive enhancement: add .js class to enable reveal animations
+        document.documentElement.classList.add('js');
+    </script>
 </head>
 
 <body>
@@ -28,7 +42,7 @@
         <div class="nav-actions">
             <!-- Language switcher -->
             <div class="lang-switcher" role="group" aria-label="Language">
-                <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label data-i18n-aria="lang.label">
+                <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label="Change language" data-i18n-aria="lang.label">
                     <i class="fa-solid fa-globe"></i>
                     <i class="fas fa-chevron-down chevron"></i>
                 </button>
@@ -89,7 +103,7 @@
                     <div class="profile-ring"></div>
                     <div class="profile-ring profile-ring-2"></div>
                     <div class="profile-image">
-                        <img src="asset/home.png" alt="" data-i18n-alt="home.alt">
+                        <img src="asset/home.png" alt="" data-i18n-alt="home.alt" width="400" height="400" loading="lazy">
                     </div>
                     <div class="floating-cards">
                         <div class="float-card card-1" data-tooltip="React & Next.js">
@@ -107,12 +121,12 @@
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="scroll-indicator" data-reveal="fade-up" data-delay="500">
-            <span data-i18n="hero.scroll">Scroll to explore</span>
-            <div class="mouse">
-                <div class="wheel"></div>
+            <div class="scroll-indicator" data-reveal="fade-up" data-delay="500">
+                <span data-i18n="hero.scroll">Scroll to explore</span>
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
             </div>
         </div>
     </section>
@@ -268,7 +282,7 @@
         <!-- Collapsible contact form -->
         <div class="contact-form-wrapper" data-reveal="fade-left">
             <div id="contact-form" class="contact-form" hidden>
-                <form action="mailto:zafitomboantonio007@gmail.com" method="POST" enctype="text/plain" class="form" novalidate>
+                <form action="mailto:antoniozafitombo316@gmail.com" method="POST" enctype="text/plain" class="form" novalidate>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="name" class="form-label" data-i18n="contact.ph_name">Full Name</label>
@@ -343,6 +357,6 @@
     <!-- ==================== SCRIPTS ==================== -->
     <script src="i18n.js"></script>
     <script src="main.js"></script>
-</body>
 
+</body>
 </html>

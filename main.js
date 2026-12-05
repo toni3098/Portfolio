@@ -112,13 +112,8 @@ const projectData = {
         }
     };
 
-    // Map filter keys to i18n category keys
-    const categoryI18nKeys = {
-        'web': 'portfolio.filter_web',
-        'software': 'portfolio.filter_software',
-        'modeling': 'portfolio.filter_modeling',
-        'database': 'portfolio.filter_database'
-    };
+    // categoryI18nKeys removed - projectData[i].categories already uses the same filter keys
+    // Mapping is now done inline in renderProjects()
 
     /* ---------- 1. SCROLL PROGRESS BAR ---------- */
     const scrollProgress = document.querySelector('.scroll-progress');
@@ -161,37 +156,48 @@ const projectData = {
 
     /* ---------- 3. REVEAL ANIMATIONS ---------- */
     const revealElements = document.querySelectorAll('[data-reveal]');
-    if (revealElements.length) {
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, {
-            root: null,
-            rootMargin: '0px 0px -10% 0px',
-            threshold: 0.1
-        });
+    const statValues = document.querySelectorAll('.stat-value[data-count]');
 
-        revealElements.forEach(el => revealObserver.observe(el));
-    }
+    // Configuration IntersectionObserver robuste :
+    // - threshold: 0 pour déclencher dès qu'un pixel est visible
+    // - rootMargin étendu pour déclencher avant l'entrée dans le viewport
+    const revealObserverOptions = {
+        root: null,
+        rootMargin: '0px 0px 50px 0px',  // Déclenche 50px avant le bas du viewport
+        threshold: 0
+    };
+
+    // Global observers for reveal and counter animations (exposed for re-observation)
+    window.revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                window.revealObserver.unobserve(entry.target);
+            }
+        });
+    }, revealObserverOptions);
+
+    revealElements.forEach(el => window.revealObserver.observe(el));
+    statValues.forEach(el => window.counterObserver?.observe(el));
 
     /* ---------- 4. COUNTER ANIMATIONS ---------- */
-    const statValues = document.querySelectorAll('.stat-value[data-count]');
-    if (statValues.length) {
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateCounter(entry.target);
-                    counterObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.5 });
+    window.counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                window.counterObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0, rootMargin: '0px 0px 50px 0px' });
 
-        statValues.forEach(el => counterObserver.observe(el));
-    }
+    statValues.forEach(el => window.counterObserver.observe(el));
+
+    // Fallback : révéler tout après 1.5s si IntersectionObserver échoue ou éléments trop grands
+    setTimeout(() => {
+        document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach(el => {
+            el.classList.add('is-visible');
+        });
+    }, 1500);
 
     function animateCounter(element) {
         const target = parseInt(element.dataset.count, 10);
@@ -319,9 +325,17 @@ const projectData = {
         }
 
         portfolioGrid.innerHTML = filtered.map((project, index) => {
+            // Category i18n key mapping (inline, no redundant variable needed)
+            const categoryKeyMap = {
+                'web': 'portfolio.filter_web',
+                'software': 'portfolio.filter_software',
+                'modeling': 'portfolio.filter_modeling',
+                'database': 'portfolio.filter_database'
+            };
+
             // Generate category badges with i18n keys
             const categoryBadges = (project.categories || []).map((cat) => {
-                const i18nKey = categoryI18nKeys[cat] || cat;
+                const i18nKey = categoryKeyMap[cat] || cat;
                 return `<span class="project-category" data-i18n="${i18nKey}">${t(i18nKey)}</span>`;
             }).join('');
 
@@ -376,19 +390,6 @@ const projectData = {
 
         initPortfolio();
 
-        // Make revealObserver global for re-observing
-        window.revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    window.revealObserver.unobserve(entry.target);
-                }
-            });
-        }, {
-            root: null,
-            rootMargin: '0px 0px -10% 0px',
-            threshold: 0.1
-        });
     }
 
     /* ---------- 7. CONTACT FORM TOGGLE ---------- */
@@ -519,16 +520,22 @@ const projectData = {
             bar.offsetHeight; // trigger reflow
             bar.style.animation = '';
         });
-    });
 
-    window.counterObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                animateCounter(entry.target);
-                window.counterObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
+        // Re-observe new reveal elements after language change
+        setTimeout(() => {
+            document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach(el => {
+                if (window.revealObserver) {
+                    window.revealObserver.observe(el);
+                }
+            });
+            // Fallback: force reveal after 1.5s
+            setTimeout(() => {
+                document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach(el => {
+                    el.classList.add('is-visible');
+                });
+            }, 1500);
+        }, 50);
+    });
 
     /* ---------- 13. PARALLAX HERO (optional, respects reduced motion) ---------- */
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

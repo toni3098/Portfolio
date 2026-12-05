@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
@@ -7,6 +8,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title data-i18n="project6.page_title">Plugin KOMPAS-3D Mug | Portfolio Antonio Zafitombo</title>
+
+    <script>
+        // Progressive enhancement: add .js class to enable reveal animations
+        document.documentElement.classList.add('js');
+    </script>
 
     <script
         src="https://kit.fontawesome.com/a36ef09c1e.js"
@@ -31,7 +37,7 @@
         <div class="nav-actions">
             <!-- Language switcher -->
             <div class="lang-switcher" role="group" aria-label="Language">
-                <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label data-i18n-aria="lang.label">
+                <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label="Change language" data-i18n-aria="lang.label">
                     <i class="fa-solid fa-globe"></i>
                     <i class="fas fa-chevron-down chevron"></i>
                 </button>
@@ -78,7 +84,7 @@
             <!-- Project content -->
             <div class="project-content">
                 <!-- Presentation -->
-                <article class="project-section" data-reveal="fade-up">
+                <article class="project-section" id="presentation">
                     <h2 class="section-title" data-i18n="project6.section.presentation">Présentation du projet</h2>
                     <div class="section-content">
                         <p data-i18n="project6.presentation.p1">Ce projet consiste à concevoir et développer un plugin pour KOMPAS-3D permettant d'automatiser la création de modèles tridimensionnels de mugs à partir de paramètres définis par l'utilisateur.</p>
@@ -88,7 +94,7 @@
                 </article>
 
                 <!-- Context and Problem -->
-                <article class="project-section" data-reveal="fade-up">
+                <article class="project-section" id="context">
                     <h2 class="section-title" data-i18n="project6.section.context">Contexte et problématique</h2>
                     <div class="section-content">
                         <p data-i18n="project6.context.p1">La modélisation de pièces 3D nécessite généralement plusieurs opérations géométriques et une configuration manuelle des différents paramètres.</p>
@@ -97,7 +103,7 @@
                 </article>
 
                 <!-- Objectives -->
-                <article class="project-section" data-reveal="fade-up">
+                <article class="project-section" id="objectives">
                     <h2 class="section-title" data-i18n="project6.section.objectives">Objectifs du projet</h2>
                     <div class="section-content">
                         <ul class="objectives-list" data-i18n="project6.objectives">
@@ -112,11 +118,11 @@
                 </article>
 
                 <!-- Features -->
-                <article class="project-section" data-reveal="fade-up">
+                <article class="project-section" id="features">
                     <h2 class="section-title" data-i18n="project6.section.features">Fonctionnalités principales</h2>
                     <div class="section-content">
                         <div class="features-grid">
-                            <div class="feature-card" data-reveal="fade-up" data-delay="100">
+                            <div class="feature-card" data-delay="100">
                                 <div class="feature-number">1</div>
                                 <div class="feature-content">
                                     <h3 data-i18n="project6.feature.1.title">Modélisation paramétrique</h3>
@@ -190,20 +196,27 @@
                     <h2 class="section-title" data-i18n="project6.section.screenshots">Captures d'écran</h2>
                     <div class="section-content">
                         <div class="screenshots-grid">
-                            <figure id="screenshot-1" class="screenshot-item" data-reveal="fade-up">
-                                <a href="#screenshot-1" class="screenshot-link">
+                            <!-- COVER: KOMPAS-3D Mug Cover -->
+                            <figure class="screenshot-item" data-reveal="fade-up">
+                                <a href="../asset/mug_cover.png" class="screenshot-link" data-lightbox="project-gallery" data-caption="Capture couverture">
+                                    <img src="../asset/mug_cover.png" alt="Capture d'écran du plugin KOMPAS-3D Mug" data-i18n-alt="project6.screenshot.cover.alt" loading="lazy">
+                                </a>
+                                <figcaption data-i18n="project6.screenshot.cover.caption">Capture couverture</figcaption>
+                            </figure>
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="100">
+                                <a href="../asset/mug_detail_1.png" class="screenshot-link" data-lightbox="project-gallery" data-caption="Screenshot 1">
                                     <img src="../asset/mug_detail_1.png" alt="Interface Windows Forms du plugin" data-i18n-alt="project6.screenshot.1.alt" loading="lazy">
                                 </a>
                                 <figcaption data-i18n="project6.screenshot.1.caption">Interface de configuration Windows Forms avec paramètres du mug</figcaption>
                             </figure>
-                            <figure id="screenshot-2" class="screenshot-item" data-reveal="fade-up" data-delay="100">
-                                <a href="#screenshot-2" class="screenshot-link">
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="200">
+                                <a href="../asset/mug_detail_2.png" class="screenshot-link" data-lightbox="project-gallery" data-caption="Screenshot 2">
                                     <img src="../asset/mug_detail_2.png" alt="Modèle 3D généré dans KOMPAS-3D" data-i18n-alt="project6.screenshot.2.alt" loading="lazy">
                                 </a>
                                 <figcaption data-i18n="project6.screenshot.2.caption">Modèle 3D du mug généré automatiquement dans KOMPAS-3D</figcaption>
                             </figure>
-                            <figure id="screenshot-3" class="screenshot-item" data-reveal="fade-up" data-delay="200">
-                                <a href="#screenshot-3" class="screenshot-link">
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="300">
+                                <a href="../asset/mug_detail_3.png" class="screenshot-link" data-lightbox="project-gallery" data-caption="Screenshot 3">
                                     <img src="../asset/mug_detail_3.png" alt="Modèle avec couvercle et soucoupe" data-i18n-alt="project6.screenshot.3.alt" loading="lazy">
                                 </a>
                                 <figcaption data-i18n="project6.screenshot.3.caption">Mug avec options couvercle et soucoupe activées</figcaption>
@@ -325,56 +338,9 @@
         </div>
     </footer>
 
-    <script src="../i18n.js"></script>
-    <script src="../main.js"></script>
     <script src="../nav.js"></script>
-    <!-- Lightbox for project screenshots -->
-    <script>
-        // Initialize lightbox for all screenshot links in this page
-        document.addEventListener('DOMContentLoaded', () => {
-            const screenshotLinks = document.querySelectorAll('.screenshot-link');
-            const lightbox = document.createElement('div');
-            lightbox.id = 'project-lightbox';
-            lightbox.innerHTML = `
-                <div class="lightbox-content">
-                    <img src="" alt="Agrandissement de la capture d'écran" style="max-width:90vw; max-height:80vh; display:block; margin:auto;">
-                    <a href="#" class="lightbox-close" aria-label="Fermer">×</a>
-                </div>
-            `;
-            document.body.appendChild(lightbox);
+    <script src="../main.js"></script>
+    <script src="../lightbox.js"></script>
 
-            // Close button
-            lightbox.querySelector('.lightbox-close').addEventListener('click', (e) => {
-                e.preventDefault();
-                lightbox.style.display = 'none';
-            });
-
-            // Click outside to close
-            lightbox.addEventListener('click', (e) => {
-                if (e.target === lightbox) {
-                    lightbox.style.display = 'none';
-                }
-            });
-
-            // Keyboard ESC to close
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && lightbox.style.display !== 'none') {
-                    lightbox.style.display = 'none';
-                }
-            });
-
-            // Handle screenshot links
-            screenshotLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const imgSrc = link.querySelector('img').src;
-                    const lightboxImg = lightbox.querySelector('img');
-                    lightboxImg.src = imgSrc;
-                    lightbox.style.display = 'block';
-                });
-            });
-        });
-    </script>
 </body>
-
 </html>

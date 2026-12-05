@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
@@ -7,6 +8,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title data-i18n="project5.page_title">Application Python d'analyse météo | Portfolio Antonio Zafitombo</title>
+
+    <script>
+        // Progressive enhancement: add .js class to enable reveal animations
+        document.documentElement.classList.add('js');
+    </script>
 
     <script
         src="https://kit.fontawesome.com/a36ef09c1e.js"
@@ -31,7 +37,7 @@
         <div class="nav-actions">
             <!-- Language switcher -->
             <div class="lang-switcher" role="group" aria-label="Language">
-                <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label data-i18n-aria="lang.label">
+                <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label="Change language" data-i18n-aria="lang.label">
                     <i class="fa-solid fa-globe"></i>
                     <i class="fas fa-chevron-down chevron"></i>
                 </button>
@@ -73,7 +79,7 @@
             <!-- Project content -->
             <div class="project-content">
                 <!-- Presentation -->
-                <article class="project-section" data-reveal="fade-up">
+                <article class="project-section" data-reveal>
                     <h2 class="section-title" data-i18n="project5.section.presentation">Présentation du projet</h2>
                     <div class="section-content">
                         <p data-i18n="project5.presentation.p1">Ce projet consiste à concevoir et développer une application desktop dédiée à l'analyse et à la visualisation des données météorologiques issues du profileur de température MTP-5.</p>
@@ -83,7 +89,7 @@
                 </article>
 
                 <!-- Context and Problem -->
-                <article class="project-section" data-reveal="fade-up">
+                <article class="project-section" data-reveal>
                     <h2 class="section-title" data-i18n="project5.section.context">Contexte et problématique</h2>
                     <div class="section-content">
                         <p data-i18n="project5.context.p1">L'analyse des données météorologiques nécessite le traitement de grandes quantités de mesures et leur représentation sous une forme facilement interprétable.</p>
@@ -92,7 +98,7 @@
                 </article>
 
                 <!-- Objectives -->
-                <article class="project-section" data-reveal="fade-up">
+                <article class="project-section" data-reveal>
                     <h2 class="section-title" data-i18n="project5.section.objectives">Objectifs du projet</h2>
                     <div class="section-content">
                         <ul class="objectives-list" data-i18n="project5.objectives">
@@ -107,11 +113,11 @@
                 </article>
 
                 <!-- Features -->
-                <article class="project-section" data-reveal="fade-up">
+                <article class="project-section" data-reveal>
                     <h2 class="section-title" data-i18n="project5.section.features">Fonctionnalités principales</h2>
                     <div class="section-content">
                         <div class="features-grid">
-                            <div class="feature-card" data-reveal="fade-up" data-delay="100">
+                            <div class="feature-card" data-delay="100">
                                 <div class="feature-number">1</div>
                                 <div class="feature-content">
                                     <h3 data-i18n="project5.feature.1.title">Importation des données</h3>
@@ -162,20 +168,27 @@
                     <h2 class="section-title" data-i18n="project5.section.screenshots">Captures d'écran</h2>
                     <div class="section-content">
                         <div class="screenshots-grid">
+                            <!-- COVER: Python Weather Cover -->
                             <figure class="screenshot-item" data-reveal="fade-up">
-                                <a href="#screenshot-1" class="screenshot-link">
+                                <a href="../asset/python_cover.png" class="screenshot-link" data-lightbox="project-gallery" data-caption="Capture couverture">
+                                    <img src="../asset/python_cover.png" alt="Capture d'écran de l'application Python météo" data-i18n-alt="project5.screenshot.cover.alt" loading="lazy">
+                                </a>
+                                <figcaption data-i18n="project5.screenshot.cover.caption">Capture couverture</figcaption>
+                            </figure>
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="100">
+                                <a href="../asset/python_detail_1.png" class="screenshot-link" data-lightbox="project-gallery" data-caption="Screenshot 1">
                                     <img src="../asset/python_detail_1.png" alt="Interface principale de l'application" data-i18n-alt="project5.screenshot.1.alt" loading="lazy">
                                 </a>
                                 <figcaption data-i18n="project5.screenshot.1.caption">Interface principale avec sélection du dossier de données</figcaption>
                             </figure>
-                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="100">
-                                <a href="#screenshot-2" class="screenshot-link">
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="200">
+                                <a href="../asset/python_detail_2.png" class="screenshot-link" data-lightbox="project-gallery" data-caption="Screenshot 2">
                                     <img src="../asset/python_detail_2.png" alt="Graphique linéaire de température" data-i18n-alt="project5.screenshot.2.alt" loading="lazy">
                                 </a>
                                 <figcaption data-i18n="project5.screenshot.2.caption">Visualisation linéaire de l'évolution de la température</figcaption>
                             </figure>
-                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="200">
-                                <a href="#screenshot-3" class="screenshot-link">
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="300">
+                                <a href="../asset/python_detail_3.png" class="screenshot-link" data-lightbox="project-gallery" data-caption="Screenshot 3">
                                     <img src="../asset/python_detail_3.png" alt="Carte de contours de température" data-i18n-alt="project5.screenshot.3.alt" loading="lazy">
                                 </a>
                                 <figcaption data-i18n="project5.screenshot.3.caption">Carte de contours colorée température / temps / altitude</figcaption>
@@ -222,11 +235,6 @@
                     </div>
                 </article>
 
-                <!-- Screenshot anchors for lightbox -->
-                <a href="#screenshot-1" class="screenshot-anchor" style="display:none">screenshot-1</a>
-                <a href="#screenshot-2" class="screenshot-anchor" style="display:none">screenshot-2</a>
-                <a href="#screenshot-3" class="screenshot-anchor" style="display:none">screenshot-3</a>
-
                 <!-- Skills -->
                 <article class="project-section" data-reveal="fade-up">
                     <h2 class="section-title" data-i18n="project5.section.skills">Compétences développées</h2>
@@ -257,56 +265,9 @@
         </div>
     </footer>
 
-    <script src="../i18n.js"></script>
-    <script src="../main.js"></script>
     <script src="../nav.js"></script>
-    <!-- Lightbox for project screenshots -->
-    <script>
-        // Initialize lightbox for all screenshot links in this page
-        document.addEventListener('DOMContentLoaded', () => {
-            const screenshotLinks = document.querySelectorAll('.screenshot-link');
-            const lightbox = document.createElement('div');
-            lightbox.id = 'project-lightbox';
-            lightbox.innerHTML = `
-                <div class="lightbox-content">
-                    <img src="" alt="Agrandissement de la capture d'écran" style="max-width:90vw; max-height:80vh; display:block; margin:auto;">
-                    <a href="#" class="lightbox-close" aria-label="Fermer">×</a>
-                </div>
-            `;
-            document.body.appendChild(lightbox);
+    <script src="../main.js"></script>
+    <script src="../lightbox.js"></script>
 
-            // Close button
-            lightbox.querySelector('.lightbox-close').addEventListener('click', (e) => {
-                e.preventDefault();
-                lightbox.style.display = 'none';
-            });
-
-            // Click outside to close
-            lightbox.addEventListener('click', (e) => {
-                if (e.target === lightbox) {
-                    lightbox.style.display = 'none';
-                }
-            });
-
-            // Keyboard ESC to close
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && lightbox.style.display !== 'none') {
-                    lightbox.style.display = 'none';
-                }
-            });
-
-            // Handle screenshot links
-            screenshotLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const imgSrc = link.querySelector('img').src;
-                    const lightboxImg = lightbox.querySelector('img');
-                    lightboxImg.src = imgSrc;
-                    lightbox.style.display = 'block';
-                });
-            });
-        });
-    </script>
 </body>
-
 </html>

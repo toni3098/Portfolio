@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
@@ -7,6 +8,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title data-i18n="project7.page_title">Simulation COMSOL Hydroxyapatite | Portfolio Antonio Zafitombo</title>
+
+    <script>
+        // Progressive enhancement: add .js class to enable reveal animations
+        document.documentElement.classList.add('js');
+    </script>
 
     <script
         src="https://kit.fontawesome.com/a36ef09c1e.js"
@@ -31,7 +37,7 @@
         <div class="nav-actions">
             <!-- Language switcher -->
             <div class="lang-switcher" role="group" aria-label="Language">
-                <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label data-i18n-aria="lang.label">
+                <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label="Change language" data-i18n-aria="lang.label">
                     <i class="fa-solid fa-globe"></i>
                     <i class="fas fa-chevron-down chevron"></i>
                 </button>
@@ -73,7 +79,7 @@
             <!-- Project content -->
             <div class="project-content">
                 <!-- Presentation -->
-                <article class="project-section" data-reveal="fade-up">
+                <article class="project-section" id="presentation">
                     <h2 class="section-title" data-i18n="project7.section.presentation">Présentation du projet</h2>
                     <div class="section-content">
                         <p data-i18n="project7.presentation.p1">Ce projet de recherche consiste à développer une approche numérique permettant de simuler la détermination de la microdureté des composites céramiques à base d'hydroxyapatite (HA), avec et sans ajout de nanotubes de carbone multiparois (MWCNT).</p>
@@ -83,7 +89,7 @@
                 </article>
 
                 <!-- Context and Problem -->
-                <article class="project-section" data-reveal="fade-up">
+                <article class="project-section" id="context">
                     <h2 class="section-title" data-i18n="project7.section.context">Contexte et problématique</h2>
                     <div class="section-content">
                         <p data-i18n="project7.context.p1">L'hydroxyapatite est une biocéramique largement étudiée pour ses applications médicales, notamment dans les domaines de la régénération osseuse et des implants biomédicaux.</p>
@@ -95,7 +101,7 @@
                 </article>
 
                 <!-- Objectives -->
-                <article class="project-section" data-reveal="fade-up">
+                <article class="project-section" id="objectives">
                     <h2 class="section-title" data-i18n="project7.section.objectives">Objectifs du projet</h2>
                     <div class="section-content">
                         <ul class="objectives-list" data-i18n="project7.objectives">
@@ -112,32 +118,32 @@
                 </article>
 
                 <!-- Methodology -->
-                <article class="project-section" data-reveal="fade-up">
+                <article class="project-section" id="methodology">
                     <h2 class="section-title" data-i18n="project7.section.methodology">Méthodologie et étapes de simulation</h2>
                     <div class="section-content">
                         <div class="methodology-steps">
-                            <div class="method-step" data-reveal="fade-up">
+                            <div class="method-step" id="method-1">
                                 <div class="step-number">1</div>
                                 <div class="step-content">
                                     <h3 data-i18n="project7.method.1.title">Modélisation géométrique 3D</h3>
                                     <p data-i18n="project7.method.1.desc">Création d'échantillons cylindriques d'hydroxyapatite de dimensions 15 × 30 µm. Des pores sphériques de différents rayons sont introduits dans les structures afin de reproduire la porosité du matériau.</p>
                                 </div>
                             </div>
-                            <div class="method-step" data-reveal="fade-up" data-delay="100">
+                            <div class="method-step" id="method-2">
                                 <div class="step-number">2</div>
                                 <div class="step-content">
                                     <h3 data-i18n="project7.method.2.title">Configuration de la porosité</h3>
                                     <p data-i18n="project7.method.2.desc">Simulation de cinq configurations présentant différents taux de porosité : 5 %, 10 %, 15 %, 20 % et 25 %. Cette variation permet d'étudier l'influence de la structure interne du matériau sur sa résistance à l'indentation.</p>
                                 </div>
                             </div>
-                            <div class="method-step" data-reveal="fade-up" data-delay="200">
+                            <div class="method-step" id="method-3">
                                 <div class="step-number">3</div>
                                 <div class="step-content">
                                     <h3 data-i18n="project7.method.3.title">Incorporation des nanotubes de carbone</h3>
                                     <p data-i18n="project7.method.3.desc">Étude de composites HA-MWCNT avec deux concentrations massiques de nanotubes : 0,1 % et 0,5 %. Ces configurations permettent d'évaluer l'effet du renforcement nanométrique sur la microdureté.</p>
                                 </div>
                             </div>
-                            <div class="method-step" data-reveal="fade-up" data-delay="300">
+                            <div class="method-step" id="method-4">
                                 <div class="step-number">4</div>
                                 <div class="step-content">
                                     <h3 data-i18n="project7.method.4.title">Modélisation des indenteurs</h3>
@@ -147,21 +153,21 @@
                                     • Rockwell : indenteur conique en diamant avec une pointe arrondie de rayon 10 µm.</p>
                                 </div>
                             </div>
-                            <div class="method-step" data-reveal="fade-up" data-delay="400">
+                            <div class="method-step" id="method-5">
                                 <div class="step-number">5</div>
                                 <div class="step-content">
                                     <h3 data-i18n="project7.method.5.title">Simulation par éléments finis</h3>
                                     <p data-i18n="project7.method.5.desc">Utilisation du module Solid Mechanics de COMSOL Multiphysics pour reproduire les sollicitations mécaniques, analyser les déformations et étudier les empreintes laissées par les indenteurs.</p>
                                 </div>
                             </div>
-                            <div class="method-step" data-reveal="fade-up" data-delay="500">
+                            <div class="method-step" id="method-6">
                                 <div class="step-number">6</div>
                                 <div class="step-content">
                                     <h3 data-i18n="project7.method.6.title">Automatisation avec Java</h3>
                                     <p data-i18n="project7.method.6.desc">Développement des modèles de simulation à l'aide du langage Java et de l'outil Application Builder de COMSOL. Cette approche permet de construire et de configurer les différents modèles de manière structurée et reproductible.</p>
                                 </div>
                             </div>
-                            <div class="method-step" data-reveal="fade-up" data-delay="600">
+                            <div class="method-step" id="method-7">
                                 <div class="step-number">7</div>
                                 <div class="step-content">
                                     <h3 data-i18n="project7.method.7.title">Analyse comparative</h3>
@@ -173,30 +179,37 @@
                 </article>
 
                 <!-- Detail Images -->
-                <article class="project-section" data-reveal="fade-up">
+                <article class="project-section" id="screenshots">
                     <h2 class="section-title" data-i18n="project7.section.screenshots">Résultats de simulation</h2>
                     <div class="section-content">
                         <div class="screenshots-grid">
-                            <figure id="screenshot-1" class="screenshot-item" data-reveal="fade-up">
-                                <a href="#screenshot-1" class="screenshot-link">
+                            <!-- COVER: Hydroxyapatite Cover -->
+                            <figure class="screenshot-item" data-reveal="fade-up">
+                                <a href="../asset/hydrox_cover.png" class="screenshot-link" data-lightbox="project-gallery" data-caption="Capture couverture">
+                                    <img src="../asset/hydrox_cover.png" alt="Capture d'écran de la simulation hydroxyapatite" data-i18n-alt="project7.screenshot.cover.alt" loading="lazy">
+                                </a>
+                                <figcaption data-i18n="project7.screenshot.cover.caption">Capture couverture</figcaption>
+                            </figure>
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="100">
+                                <a href="../asset/hydrox_detail_1.png" class="screenshot-link" data-lightbox="project-gallery" data-caption="Screenshot 1">
                                     <img src="../asset/hydrox_detail_1.png" alt="Modèle 3D structure poreuse hydroxyapatite" data-i18n-alt="project7.screenshot.1.alt" loading="lazy">
                                 </a>
                                 <figcaption data-i18n="project7.screenshot.1.caption">Modèle 3D d'échantillon d'hydroxyapatite avec structure poreuse</figcaption>
                             </figure>
-                            <figure id="screenshot-2" class="screenshot-item" data-reveal="fade-up" data-delay="100">
-                                <a href="#screenshot-2" class="screenshot-link">
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="200">
+                                <a href="../asset/hydrox_detail_2.png" class="screenshot-link" data-lightbox="project-gallery" data-caption="Screenshot 2">
                                     <img src="../asset/hydrox_detail_2.png" alt="Simulation indentation Brinell" data-i18n-alt="project7.screenshot.2.alt" loading="lazy">
                                 </a>
                                 <figcaption data-i18n="project7.screenshot.2.caption">Résultat de simulation d'essai Brinell - empreinte d'indentation</figcaption>
                             </figure>
-                            <figure id="screenshot-3" class="screenshot-item" data-reveal="fade-up" data-delay="200">
-                                <a href="#screenshot-3" class="screenshot-link">
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="300">
+                                <a href="../asset/hydrox_detail_3.png" class="screenshot-link" data-lightbox="project-gallery" data-caption="Screenshot 3">
                                     <img src="../asset/hydrox_detail_3.png" alt="Simulation indentation Vickers" data-i18n-alt="project7.screenshot.3.alt" loading="lazy">
                                 </a>
                                 <figcaption data-i18n="project7.screenshot.3.caption">Résultat de simulation d'essai Vickers - stabilité de l'empreinte</figcaption>
                             </figure>
-                            <figure id="screenshot-4" class="screenshot-item" data-reveal="fade-up" data-delay="300">
-                                <a href="#screenshot-4" class="screenshot-link">
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="400">
+                                <a href="../asset/hydrox_detail_4.png" class="screenshot-link" data-lightbox="project-gallery" data-caption="Screenshot 4">
                                     <img src="../asset/hydrox_detail_4.png" alt="Comparaison résultats numériques vs expérimentaux" data-i18n-alt="project7.screenshot.4.alt" loading="lazy">
                                 </a>
                                 <figcaption data-i18n="project7.screenshot.4.caption">Comparaison résultats numériques Vickers vs données expérimentales</figcaption>
@@ -220,7 +233,7 @@
                             </div>
                             <div class="tech-item" data-reveal="fade-up" data-delay="200">
                                 <div class="tech-name" data-i18n="project7.tech.appbuilder">Application Builder</div>
-                                <div class "tech-desc" data-i18n="project7.tech.appbuilder.desc">Construction et configuration des modèles de simulation</div>
+                                <div class="tech-desc" data-i18n="project7.tech.appbuilder.desc">Construction et configuration des modèles de simulation</div>
                             </div>
                             <div class="tech-item" data-reveal="fade-up" data-delay="300">
                                 <div class="tech-name" data-i18n="project7.tech.solidmechanics">Solid Mechanics</div>
@@ -304,56 +317,9 @@
         </div>
     </footer>
 
-    <script src="../i18n.js"></script>
-    <script src="../main.js"></script>
     <script src="../nav.js"></script>
-    <!-- Lightbox for project screenshots -->
-    <script>
-        // Initialize lightbox for all screenshot links in this page
-        document.addEventListener('DOMContentLoaded', () => {
-            const screenshotLinks = document.querySelectorAll('.screenshot-link');
-            const lightbox = document.createElement('div');
-            lightbox.id = 'project-lightbox';
-            lightbox.innerHTML = `
-                <div class="lightbox-content">
-                    <img src="" alt="Agrandissement de la capture d'écran" style="max-width:90vw; max-height:80vh; display:block; margin:auto;">
-                    <a href="#" class="lightbox-close" aria-label="Fermer">×</a>
-                </div>
-            `;
-            document.body.appendChild(lightbox);
+    <script src="../main.js"></script>
+    <script src="../lightbox.js"></script>
 
-            // Close button
-            lightbox.querySelector('.lightbox-close').addEventListener('click', (e) => {
-                e.preventDefault();
-                lightbox.style.display = 'none';
-            });
-
-            // Click outside to close
-            lightbox.addEventListener('click', (e) => {
-                if (e.target === lightbox) {
-                    lightbox.style.display = 'none';
-                }
-            });
-
-            // Keyboard ESC to close
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && lightbox.style.display !== 'none') {
-                    lightbox.style.display = 'none';
-                }
-            });
-
-            // Handle screenshot links
-            screenshotLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const imgSrc = link.querySelector('img').src;
-                    const lightboxImg = lightbox.querySelector('img');
-                    lightboxImg.src = imgSrc;
-                    lightbox.style.display = 'block';
-                });
-            });
-        });
-    </script>
 </body>
-
 </html>

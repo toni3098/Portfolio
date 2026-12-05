@@ -507,7 +507,7 @@ html.js [data-reveal].is-visible {
 
 .hero-role {
     font-size: clamp(1.2rem, 2.5vw, 1.85rem);
-    font-weight: 400;
+    font-weight: 700;
     color: var(--fg-secondary);
     margin-bottom: var(--space-4);
     min-height: 2.5rem;
@@ -934,7 +934,7 @@ html.js [data-reveal].is-visible {
 /* Skills Cloud */
 .skills-cloud h3 {
     font-size: var(--fs-base);
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: var(--space-2);
     color: var(--fg-primary);
 }
@@ -967,7 +967,7 @@ html.js [data-reveal].is-visible {
 /* Languages */
 .languages-bar h3 {
     font-size: var(--fs-base);
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: var(--space-3);
     color: var(--fg-primary);
 }
@@ -1146,7 +1146,7 @@ html.js [data-reveal].is-visible {
 
 .portfolio-layer h4 {
     font-size: 0.55rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--fg-primary);
     margin-bottom: var(--space-1);
     transition: color var(--transition-base);
@@ -1321,7 +1321,7 @@ html.js [data-reveal].is-visible {
 
 .method-content h3 {
     font-size: var(--fs-xs);
-    font-weight: 600;
+    font-weight: 700;
     color: var(--fg-muted);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -1375,7 +1375,7 @@ html.js [data-reveal].is-visible {
 
 .contact-social h3 {
     font-size: var(--fs-base);
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: var(--space-3);
     color: var(--fg-primary);
     display: inline-block;
@@ -1768,7 +1768,7 @@ html.js [data-reveal].is-visible {
 .project-section h2,
 .section-title {
     font-size: clamp(1.15rem, 2.5vw, 1.5rem);
-    font-weight: 600;
+    font-weight: 700;
     color: var(--fg-primary);
     margin-bottom: var(--space-4);
 }
@@ -1813,7 +1813,7 @@ html.js [data-reveal].is-visible {
 
 .section-content h3 {
     font-size: var(--fs-lg);
-    font-weight: 600;
+    font-weight: 700;
     color: var(--fg-primary);
     margin: var(--space-4) 0 var(--space-2);
 }
@@ -1910,7 +1910,7 @@ html.js [data-reveal].is-visible {
 
 .feature-content h3 {
     font-size: var(--fs-base);
-    font-weight: 600;
+    font-weight: 700;
     color: var(--fg-primary);
     margin-bottom: var(--space-2);
 }
@@ -2000,7 +2000,7 @@ html.js [data-reveal].is-visible {
 
 .test-card h3 {
     font-size: var(--fs-base);
-    font-weight: 600;
+    font-weight: 700;
     color: var(--fg-primary);
     margin-bottom: var(--space-2);
 }
@@ -2049,7 +2049,7 @@ html.js [data-reveal].is-visible {
 
 .step-content h3 {
     font-size: var(--fs-base);
-    font-weight: 600;
+    font-weight: 700;
     color: var(--fg-primary);
     margin-bottom: var(--space-1);
 }

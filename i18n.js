@@ -25,7 +25,7 @@ const I18N = {
         /* ---------- hero ---------- */
         "home.page_title": "Portfolio Antonio Zafitombo",
         "hero.greeting": "Hello, I'm",
-        "hero.role": 'Full-Stack <span class="rotating-text" data-words=\'["Developer","Designer","Engineer","Creator"]\'></span>',
+        "hero.role": 'Programmer <span class="rotating-text" data-words=\'["Developer","Designer","Engineer","Creator"]\'></span>',
         "hero.tagline": "Building digital experiences that matter — from Madagascar to the world.",
         "hero.bio": "Malagasy developer with a BSc in Computer Science & Engineering from Tomsk State University (Russia). I craft full-stack web applications with React, Next.js, Node.js, and Python — from e-commerce platforms to scientific modeling. Founder of ZyloWeb (4 client projects in 2026). Currently pursuing a Master's in Computer Science while growing my freelance structure.",
         "hero.contact_btn": "Get in Touch",
@@ -40,6 +40,7 @@ const I18N = {
         "about.p3": "I'm working toward becoming a full-stack web developer and building a technology company in Madagascar — one that serves local and international needs while creating opportunities for young Malagasy talent. I speak French (B2), English (C1), and Russian (B2).",
         "about.stat1": "Professional Projects & Internships",
         "about.stat2": "Specialized Certifications",
+        "about.stat3": "Languages Spoken",
         "about.tech_stack": "Tech Stack",
         "about.languages": "Languages",
 
@@ -328,6 +329,7 @@ const I18N = {
         "about.p3": "Je me dirige vers un poste de développeur web full-stack et je travaille à la création d'une entreprise technologique à Madagascar — une entreprise qui répond aux besoins locaux et internationaux tout en ouvrant des opportunités aux jeunes talents malgaches. Je parle français (B2), anglais (C1) et russe (B2).",
         "about.stat1": "Projets professionnels et stages",
         "about.stat2": "Certifications spécialisées",
+        "about.stat3": "Langues parlées",
         "about.tech_stack": "Technologies",
         "about.languages": "Langues",
 
@@ -650,7 +652,6 @@ function translate(lang) {
                 write(el, dict[key]);
             } else {
                 missing.push(key);
-                // Fallback: conserver le contenu original si clé manquante
             }
         });
     };
@@ -661,13 +662,29 @@ function translate(lang) {
         if (key in dict) {
             // Si c'est une liste (<ul>, <ol>), ne pas remplacer textContent (détruit les <li>)
             if (el.tagName === 'UL' || el.tagName === 'OL') {
-                // Pour les listes, on ne traduit pas le conteneur, seulement les <li> enfants s'ils ont data-i18n
+                // Pour les listes, on ne traduit pas le conteneur
                 return;
             }
             el.textContent = dict[key];
         } else {
             missing.push(key);
-            // Fallback: garder le textContent original (ne rien faire)
+        }
+    });
+
+    // data-i18n-list : peupler les <li> d'une liste depuis une chaîne point-virgule
+    // Usage: <ul data-i18n-list="project7.objectives"> -> split par ';' et peupler chaque <li>
+    document.querySelectorAll("[data-i18n-list]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-list");
+        if (key in dict) {
+            const items = dict[key].split(';').map(s => s.trim()).filter(s => s);
+            const lis = el.querySelectorAll('li');
+            lis.forEach((li, i) => {
+                if (items[i] !== undefined) {
+                    li.textContent = items[i];
+                }
+            });
+        } else {
+            missing.push(key);
         }
     });
 

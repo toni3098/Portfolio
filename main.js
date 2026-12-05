@@ -146,7 +146,8 @@ const projectData = {
     if (scrollIndicator) {
         let scrollTimer = null;
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 100) {
+            // Hide immediately on any scroll (threshold: 0)
+            if (window.scrollY > 0) {
                 scrollIndicator.classList.add('hidden');
             } else {
                 scrollIndicator.classList.remove('hidden');

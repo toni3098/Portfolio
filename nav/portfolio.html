@@ -13,7 +13,7 @@
         crossorigin="anonymous">
     </script>
 
-    <link rel="stylesheet" href="../css/portfolio.css">
+    <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/lang.css">
 </head>
 
@@ -22,22 +22,24 @@
     <nav class="navbar">
         <a href="../index.html" class="logo">Portfolio.</a>
 
-        <ul>
+        <ul class="nav-links">
             <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
             <li><a href="about.html" data-i18n="nav.about">About</a></li>
-            <li><a href="portfolio.html" class="active" data-i18n="nav.portfolio">Portfolio</a></li>
+            <li class="active"><a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a></li>
             <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
         </ul>
 
-        <!-- Language switcher -->
-        <div class="lang-switcher" role="group" aria-label="Language">
-            <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label data-i18n-aria="lang.label">
-                <i class="fa-solid fa-globe"></i>
-                <i class="fas fa-chevron-down chevron"></i>
-            </button>
-            <div class="lang-menu" role="listbox">
-                <button type="button" class="lang-option is-active" data-lang="fr" role="option" aria-checked="true"><span>Français</span><i class="fas fa-check check"></i></button>
-                <button type="button" class="lang-option" data-lang="en" role="option" aria-checked="false"><span>English</span><i class="fas fa-check check"></i></button>
+        <div class="nav-actions">
+            <!-- Language switcher -->
+            <div class="lang-switcher" role="group" aria-label="Language">
+                <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label data-i18n-aria="lang.label">
+                    <i class="fa-solid fa-globe"></i>
+                    <i class="fas fa-chevron-down chevron"></i>
+                </button>
+                <div class="lang-menu" role="listbox">
+                    <button type="button" class="lang-option is-active" data-lang="fr" role="option" aria-checked="true"><span>Français</span><i class="fas fa-check check"></i></button>
+                    <button type="button" class="lang-option" data-lang="en" role="option" aria-checked="false"><span>English</span><i class="fas fa-check check"></i></button>
+                </div>
             </div>
         </div>
     </nav>
@@ -140,52 +142,51 @@
                 </div>
             </a>
 
-            <!-- 5. Solar Data Collection -->
-            <a href="../solar-data/index.html"
+            <!-- 5. Python Weather Data Analysis -->
+            <a href="../projets/python-meteo.html"
                class="portfolio-box"
                aria-label data-i18n-aria="p5.aria">
 
                 <img
-                    src="../asset/solar-data.svg"
-                    alt data-i18n-alt="p5.alt">
+                    src="../asset/python_cover.png"
+                    alt data-i18n-alt="p5.alt"
+                    onerror="this.onerror=null;this.src='../asset/solar-data.svg';">
 
                 <div class="portfolio-layer">
-                    <h4 data-i18n="p5.title">Solar Data Collection</h4>
+                    <h4 data-i18n="p5.title">Application Python d'analyse météo MTP-5</h4>
 
                     <p data-i18n="p5.desc">
-                        Software developed to collect and visualize
-                        MT-5 solar-panel data, connecting programming
-                        with a technical application.
+                        Application desktop pour analyser et visualiser les variations de température atmosphérique selon l'altitude et le temps, à partir des données du profileur MTP-5.
                     </p>
 
-                    <span class="project-category" data-i18n="p5.cat">Software Development</span>
+                    <span class="project-category" data-i18n="portfolio.filter_software">Logiciel</span>
                 </div>
             </a>
 
-            <!-- 6. Mug Modeling -->
-            <a href="../mug-plugin/index.html"
+            <!-- 6. KOMPAS-3D Mug Plugin -->
+            <a href="../projets/kompas-mug.html"
                class="portfolio-box"
                aria-label data-i18n-aria="p6.aria">
 
                 <img
-                    src="../asset/mug-model.svg"
-                    alt data-i18n-alt="p6.alt">
+                    src="../asset/mug_cover.png"
+                    alt data-i18n-alt="p6.alt"
+                    onerror="this.onerror=null;this.src='../asset/mug-model.svg';">
 
                 <div class="portfolio-layer">
-                    <h4 data-i18n="p6.title">Mug Modeling Project</h4>
+                    <h4 data-i18n="p6.title">Plugin KOMPAS-3D : modélisation 3D paramétrique de mugs</h4>
 
                     <p data-i18n="p6.desc">
-                        A C# software project connected to KOMPAS-3D,
-                        combining parameter-based modeling and
-                        automated technical design.
+                        Plugin C# pour automatiser la création de modèles 3D de mugs dans KOMPAS-3D via Windows Forms, avec validation géométrique et options couvercle/soucoupe.
                     </p>
 
-                    <span class="project-category" data-i18n="p6.cat">3D Modeling · C#</span>
+                    <span class="project-category" data-i18n="portfolio.filter_software">Logiciel</span>
+                    <span class="project-category" data-i18n="portfolio.filter_modeling">Modélisation</span>
                 </div>
             </a>
 
-            <!-- 7. Hydroxyapatite Modeling -->
-            <a href="../hydroxyapatite/index.html"
+            <!-- 7. Hydroxyapatite Simulation -->
+            <a href="../projets/hydroxyapatite.html"
                class="portfolio-box"
                aria-label data-i18n-aria="p7.aria">
 
@@ -194,15 +195,13 @@
                     alt data-i18n-alt="p7.alt">
 
                 <div class="portfolio-layer">
-                    <h4 data-i18n="p7.title">Hydroxyapatite Hardness Model</h4>
+                    <h4 data-i18n="p7.title">Simulation COMSOL : microdureté hydroxyapatite + MWCNT</h4>
 
                     <p data-i18n="p7.desc">
-                        A numerical study using COMSOL Multiphysics
-                        to investigate the influence of porosity
-                        on ceramic hardness through finite element modeling.
+                        Étude numérique par éléments finis (FEM) comparant les méthodes Brinell, Vickers, Rockwell sur composites céramiques HA/MWCNT, avec validation expérimentale.
                     </p>
 
-                    <span class="project-category" data-i18n="p7.cat">Scientific Modeling · FEM</span>
+                    <span class="project-category" data-i18n="portfolio.filter_modeling">Modélisation</span>
 
                     <span class="project-link" data-i18n="portfolio.view">
                         View project <i class="fas fa-arrow-right"></i>

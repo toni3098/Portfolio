@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n="project6.page_title">Plugin KOMPAS-3D Mug | Portfolio Antonio Zafitombo</title>
+
+    <script
+        src="https://kit.fontawesome.com/a36ef09c1e.js"
+        crossorigin="anonymous">
+    </script>
+
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="../index.html" class="logo">Portfolio.</a>
+
+        <ul class="nav-links">
+            <li><a href="../index.html#home" data-i18n="nav.home">Home</a></li>
+            <li><a href="../index.html#about" data-i18n="nav.about">About</a></li>
+            <li><a href="../index.html#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
+            <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <!-- Language switcher -->
+            <div class="lang-switcher" role="group" aria-label="Language">
+                <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label data-i18n-aria="lang.label">
+                    <i class="fa-solid fa-globe"></i>
+                    <i class="fas fa-chevron-down chevron"></i>
+                </button>
+                <div class="lang-menu" role="listbox">
+                    <button type="button" class="lang-option is-active" data-lang="fr" role="option" aria-checked="true"><span>Français</span><i class="fas fa-check check"></i></button>
+                    <button type="button" class="lang-option" data-lang="en" role="option" aria-checked="false"><span>English</span><i class="fas fa-check check"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <section id="project-detail" class="project-detail" aria-labelledby="project-title">
+        <div class="project-container">
+            <!-- Back to portfolio button -->
+            <a href="../index.html#portfolio" class="back-link" data-reveal="fade-right">
+                <i class="fas fa-arrow-left"></i>
+                <span data-i18n="project.back_to_portfolio">Retour au portfolio</span>
+            </a>
+
+            <!-- Project header -->
+            <header class="project-header" data-reveal="fade-up">
+                <h1 id="project-title" class="project-title" data-i18n="p6.title">Plugin de modélisation 3D paramétrique de mugs avec génération automatique dans KOMPAS-3D</h1>
+
+                <div class="project-badges" data-reveal="fade-up" data-delay="100">
+                    <span class="project-category" data-i18n="portfolio.filter_software">Logiciel</span>
+                    <span class="project-category" data-i18n="portfolio.filter_modeling">Modélisation</span>
+                </div>
+
+                <div class="project-tech-badges" data-reveal="fade-up" data-delay="200">
+                    <span class="tech-badge" data-i18n="project6.tech.csharp">C#</span>
+                    <span class="tech-badge" data-i18n="project6.tech.winforms">Windows Forms</span>
+                    <span class="tech-badge" data-i18n="project6.tech.dotnet">.NET Framework 4.7.2</span>
+                    <span class="tech-badge" data-i18n="project6.tech.kompas">KOMPAS-3D API</span>
+                    <span class="tech-badge" data-i18n="project6.tech.nunit">NUnit</span>
+                    <span class="tech-badge" data-i18n="project6.tech.resharper">ReSharper</span>
+                    <span class="tech-badge" data-i18n="project6.tech.stylecop">StyleCop</span>
+                    <span class="tech-badge" data-i18n="project6.tech.finecoverage">Fine Code Coverage</span>
+                    <span class="tech-badge" data-i18n="project6.tech.github">GitHub</span>
+                </div>
+            </header>
+
+            <!-- Project content -->
+            <div class="project-content">
+                <!-- Presentation -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project6.section.presentation">Présentation du projet</h2>
+                    <div class="section-content">
+                        <p data-i18n="project6.presentation.p1">Ce projet consiste à concevoir et développer un plugin pour KOMPAS-3D permettant d'automatiser la création de modèles tridimensionnels de mugs à partir de paramètres définis par l'utilisateur.</p>
+                        <p data-i18n="project6.presentation.p2">Développée en C#, cette extension s'appuie sur l'API de KOMPAS-3D pour générer automatiquement les différentes parties du modèle : le corps du mug, sa poignée et sa cavité intérieure.</p>
+                        <p data-i18n="project6.presentation.p3">Grâce à une interface graphique intuitive, l'utilisateur peut personnaliser les dimensions et les formes de son modèle, puis lancer directement sa génération dans l'environnement KOMPAS-3D.</p>
+                    </div>
+                </article>
+
+                <!-- Context and Problem -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project6.section.context">Contexte et problématique</h2>
+                    <div class="section-content">
+                        <p data-i18n="project6.context.p1">La modélisation de pièces 3D nécessite généralement plusieurs opérations géométriques et une configuration manuelle des différents paramètres.</p>
+                        <p data-i18n="project6.context.p2">L'objectif de ce projet était de simplifier et d'automatiser ce processus en développant un outil capable de générer rapidement des modèles de mugs personnalisables, tout en garantissant la cohérence géométrique des différentes dimensions.</p>
+                    </div>
+                </article>
+
+                <!-- Objectives -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project6.section.objectives">Objectifs du projet</h2>
+                    <div class="section-content">
+                        <ul class="objectives-list" data-i18n="project6.objectives">
+                            <li>Automatiser la création de modèles 3D de mugs.</li>
+                            <li>Développer une interface permettant de personnaliser les dimensions.</li>
+                            <li>Intégrer le plugin directement dans KOMPAS-3D via son API.</li>
+                            <li>Garantir la cohérence des paramètres géométriques.</li>
+                            <li>Réduire les opérations manuelles nécessaires à la modélisation.</li>
+                            <li>Permettre l'ajout de fonctionnalités complémentaires au modèle.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Features -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project6.section.features">Fonctionnalités principales</h2>
+                    <div class="section-content">
+                        <div class="features-grid">
+                            <div class="feature-card" data-reveal="fade-up" data-delay="100">
+                                <div class="feature-number">1</div>
+                                <div class="feature-content">
+                                    <h3 data-i18n="project6.feature.1.title">Modélisation paramétrique</h3>
+                                    <p data-i18n="project6.feature.1.desc">Personnalisation des dimensions du mug, notamment son diamètre, sa hauteur, les rayons de courbure et les dimensions de sa base.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card" data-reveal="fade-up" data-delay="200">
+                                <div class="feature-number">2</div>
+                                <div class="feature-content">
+                                    <h3 data-i18n="project6.feature.2.title">Génération automatique du modèle 3D</h3>
+                                    <p data-i18n="project6.feature.2.desc">Construction automatique du corps, de la poignée et de la partie intérieure du mug à partir des paramètres renseignés.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card" data-reveal="fade-up" data-delay="300">
+                                <div class="feature-number">3</div>
+                                <div class="feature-content">
+                                    <h3 data-i18n="project6.feature.3.title">Interface de configuration</h3>
+                                    <p data-i18n="project6.feature.3.desc">Développement d'une interface Windows Forms permettant de saisir et de modifier facilement les paramètres de conception.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card" data-reveal="fade-up" data-delay="400">
+                                <div class="feature-number">4</div>
+                                <div class="feature-content">
+                                    <h3 data-i18n="project6.feature.4.title">Validation intelligente des paramètres</h3>
+                                    <p data-i18n="project6.feature.4.desc">Vérification des valeurs minimales et maximales ainsi que des dépendances entre les différentes dimensions afin d'éviter les configurations géométriquement incohérentes.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card" data-reveal="fade-up" data-delay="500">
+                                <div class="feature-number">5</div>
+                                <div class="feature-content">
+                                    <h3 data-i18n="project6.feature.5.title">Fonctionnalités complémentaires</h3>
+                                    <p data-i18n="project6.feature.5.desc">Possibilité d'ajouter des éléments optionnels au modèle, notamment un couvercle et une soucoupe.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card" data-reveal="fade-up" data-delay="600">
+                                <div class="feature-number">6</div>
+                                <div class="feature-content">
+                                    <h3 data-i18n="project6.feature.6.title">Intégration avec KOMPAS-3D</h3>
+                                    <p data-i18n="project6.feature.6.desc">Communication avec le logiciel de CAO à travers son API pour créer les esquisses, effectuer les opérations géométriques et générer le modèle final.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card" data-reveal="fade-up" data-delay="700">
+                                <div class="feature-number">7</div>
+                                <div class="feature-content">
+                                    <h3 data-i18n="project6.feature.7.title">Gestion des erreurs</h3>
+                                    <p data-i18n="project6.feature.7.desc">Affichage de messages d'avertissement et identification des champs incorrects afin d'accompagner l'utilisateur pendant la configuration du modèle.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Architecture -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project6.section.architecture">Architecture et conception technique</h2>
+                    <div class="section-content">
+                        <p data-i18n="project6.architecture.p1">Le développement repose sur une architecture organisée autour de plusieurs classes spécialisées :</p>
+                        <ul class="architecture-list" data-i18n="project6.architecture.list">
+                            <li><strong>MainForm</strong> : gestion de l'interface graphique et des interactions utilisateur.</li>
+                            <li><strong>Builder</strong> : orchestration des opérations de construction du modèle.</li>
+                            <li><strong>Parameters</strong> : gestion des paramètres et de leurs dépendances.</li>
+                            <li><strong>ParameterValue</strong> : contrôle des valeurs et de leurs limites.</li>
+                            <li><strong>Wrapper</strong> : encapsulation des interactions avec l'API KOMPAS-3D.</li>
+                        </ul>
+                        <p data-i18n="project6.architecture.p2">Une conception orientée objet a été utilisée afin de séparer la logique de construction, la validation des paramètres et la communication avec le logiciel de CAO.</p>
+                    </div>
+                </article>
+
+                <!-- Detail Images -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project6.section.screenshots">Captures d'écran</h2>
+                    <div class="section-content">
+                        <div class="screenshots-grid">
+                            <figure class="screenshot-item" data-reveal="fade-up">
+                                <img src="../asset/mug_detail_1.png" alt="Interface Windows Forms du plugin" data-i18n-alt="project6.screenshot.1.alt" loading="lazy">
+                                <figcaption data-i18n="project6.screenshot.1.caption">Interface de configuration Windows Forms avec paramètres du mug</figcaption>
+                            </figure>
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="100">
+                                <img src="../asset/mug_detail_2.png" alt="Modèle 3D généré dans KOMPAS-3D" data-i18n-alt="project6.screenshot.2.alt" loading="lazy">
+                                <figcaption data-i18n="project6.screenshot.2.caption">Modèle 3D du mug généré automatiquement dans KOMPAS-3D</figcaption>
+                            </figure>
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="200">
+                                <img src="../asset/mug_detail_3.png" alt="Modèle avec couvercle et soucoupe" data-i18n-alt="project6.screenshot.3.alt" loading="lazy">
+                                <figcaption data-i18n="project6.screenshot.3.caption">Mug avec options couvercle et soucoupe activées</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Technologies -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project6.section.technologies">Technologies et outils utilisés</h2>
+                    <div class="section-content">
+                        <div class="tech-grid">
+                            <div class="tech-item" data-reveal="fade-up">
+                                <div class="tech-name" data-i18n="project6.tech.csharp">C#</div>
+                                <div class="tech-desc" data-i18n="project6.tech.csharp.desc">Langage principal de développement</div>
+                            </div>
+                            <div class="tech-item" data-reveal="fade-up" data-delay="100">
+                                <div class="tech-name" data-i18n="project6.tech.winforms">Windows Forms</div>
+                                <div class="tech-desc" data-i18n="project6.tech.winforms.desc">Conception de l'interface graphique</div>
+                            </div>
+                            <div class="tech-item" data-reveal="fade-up" data-delay="200">
+                                <div class="tech-name" data-i18n="project6.tech.dotnet">.NET Framework 4.7.2</div>
+                                <div class="tech-desc" data-i18n="project6.tech.dotnet.desc">Environnement d'exécution</div>
+                            </div>
+                            <div class="tech-item" data-reveal="fade-up" data-delay="300">
+                                <div class="tech-name" data-i18n="project6.tech.kompas">KOMPAS-3D API</div>
+                                <div class="tech-desc" data-i18n="project6.tech.kompas.desc">Intégration et automatisation de la modélisation</div>
+                            </div>
+                            <div class="tech-item" data-reveal="fade-up" data-delay="400">
+                                <div class="tech-name" data-i18n="project6.tech.nunit">NUnit</div>
+                                <div class="tech-desc" data-i18n="project6.tech.nunit.desc">Développement des tests unitaires</div>
+                            </div>
+                            <div class="tech-item" data-reveal="fade-up" data-delay="500">
+                                <div class="tech-name" data-i18n="project6.tech.resharper">ReSharper</div>
+                                <div class="tech-desc" data-i18n="project6.tech.resharper.desc">Analyse et amélioration du code</div>
+                            </div>
+                            <div class="tech-item" data-reveal="fade-up" data-delay="600">
+                                <div class="tech-name" data-i18n="project6.tech.stylecop">StyleCop</div>
+                                <div class="tech-desc" data-i18n="project6.tech.stylecop.desc">Contrôle des conventions de programmation</div>
+                            </div>
+                            <div class="tech-item" data-reveal="fade-up" data-delay="700">
+                                <div class="tech-name" data-i18n="project6.tech.finecoverage">Fine Code Coverage</div>
+                                <div class="tech-desc" data-i18n="project6.tech.finecoverage.desc">Analyse de la couverture des tests</div>
+                            </div>
+                            <div class="tech-item" data-reveal="fade-up" data-delay="800">
+                                <div class="tech-name" data-i18n="project6.tech.github">GitHub</div>
+                                <div class="tech-desc" data-i18n="project6.tech.github.desc">Gestion et suivi du code source</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tests and Validation -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project6.section.tests">Tests et validation</h2>
+                    <div class="section-content">
+                        <p data-i18n="project6.tests.p1">Plusieurs niveaux de tests ont été réalisés afin de vérifier la fiabilité du plugin.</p>
+                        <div class="tests-grid">
+                            <div class="test-card" data-reveal="fade-up">
+                                <div class="test-icon"><i class="fas fa-check-circle"></i></div>
+                                <h3 data-i18n="project6.tests.functional.title">Tests fonctionnels</h3>
+                                <p data-i18n="project6.tests.functional.desc">Vérification de la génération des modèles avec des paramètres standards, minimaux et maximaux, ainsi que des fonctionnalités optionnelles.</p>
+                            </div>
+                            <div class="test-card" data-reveal="fade-up" data-delay="100">
+                                <div class="test-icon"><i class="fas fa-flask"></i></div>
+                                <h3 data-i18n="project6.tests.unit.title">Tests unitaires</h3>
+                                <p data-i18n="project6.tests.unit.desc">Validation des paramètres, des limites autorisées et des relations entre les différentes dimensions.</p>
+                            </div>
+                            <div class="test-card" data-reveal="fade-up" data-delay="200">
+                                <div class="test-icon"><i class="fas fa-tachometer-alt"></i></div>
+                                <h3 data-i18n="project6.tests.performance.title">Tests de performance</h3>
+                                <p data-i18n="project6.tests.performance.desc">Observation du temps de génération des modèles et de la consommation de mémoire lors de constructions successives.</p>
+                            </div>
+                        </div>
+                        <p data-i18n="project6.tests.results">Les mesures réalisées montrent que la majorité des générations de modèles s'effectuent en environ 2 à 3 secondes dans l'environnement de test utilisé.</p>
+                    </div>
+                </article>
+
+                <!-- Results -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project6.section.results">Résultat obtenu</h2>
+                    <div class="section-content">
+                        <p data-i18n="project6.results.p1">Le projet a abouti à la réalisation d'un plugin fonctionnel permettant de générer automatiquement des modèles 3D de mugs directement dans KOMPAS-3D.</p>
+                        <p data-i18n="project6.results.p2">Cette solution démontre l'intérêt de l'automatisation dans les logiciels de conception assistée par ordinateur et met en pratique des compétences en programmation orientée objet, en conception logicielle, en modélisation paramétrique et en intégration d'API.</p>
+                    </div>
+                </article>
+
+                <!-- Skills -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project6.section.skills">Compétences développées</h2>
+                    <div class="section-content">
+                        <ul class="skills-tags" data-i18n="project6.skills">
+                            <li>Développement logiciel en C#</li>
+                            <li>Programmation orientée objet</li>
+                            <li>Conception d'interfaces graphiques</li>
+                            <li>Intégration et utilisation d'API externes</li>
+                            <li>Modélisation 3D paramétrique</li>
+                            <li>Automatisation des opérations de CAO</li>
+                            <li>Conception UML et architecture logicielle</li>
+                            <li>Tests unitaires et fonctionnels</li>
+                            <li>Analyse des performances</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <p class="footer-copyright">&copy; 2025 Antonio Zafitombo. Built with passion.</p>
+            <div class="footer-links">
+                <a href="../index.html#home" data-i18n="nav.home">Home</a>
+                <a href="../index.html#about" data-i18n="nav.about">About</a>
+                <a href="../index.html#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+                <a href="../index.html#contact" data-i18n="nav.contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../i18n.js"></script>
+    <script src="../main.js"></script>
+    <script src="../nav.js"></script>
+</body>
+
+</html>

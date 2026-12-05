@@ -15,6 +15,111 @@
 (function() {
     'use strict';
 
+    /* ---------- 0. PROJET DATA ---------- */
+// Expose translate function early for portfolio initialization
+// This is a fallback - actual i18n is initialized in i18n.js and exposed on window.i18n
+window.translateI18n = () => {
+    if (window.i18n && window.i18n.translate) {
+        window.i18n.translate(window.i18n.currentLang);
+    }
+};
+
+// Wait for i18n to be ready before initializing portfolio
+function waitForI18n() {
+    return new Promise((resolve) => {
+        if (window.i18n && window.i18n.currentLang) {
+            resolve();
+        } else {
+            document.addEventListener('languagechange:i18n', () => resolve(), { once: true });
+        }
+    });
+}
+
+// Project data uses i18n keys for titles, descriptions, and categories
+// Categories use filter keys that map to i18n keys
+const projectData = {
+        1: {
+            titleKey: 'p1.title',
+            descKey: 'p1.desc',
+            categories: ['web', 'database'],
+            img: 'asset/zyloweb_cover.png',
+            altKey: 'p1.alt',
+            link: 'https://zyloweb261.cyou',
+            external: true
+        },
+        2: {
+            titleKey: 'p2.title',
+            descKey: 'p2.desc',
+            categories: ['web', 'database'],
+            img: 'asset/sketyshoes_cover.png',
+            altKey: 'p2.alt',
+            link: 'https://sketyshoes.cyou',
+            external: true
+        },
+        3: {
+            titleKey: 'p3.title',
+            descKey: 'p3.desc',
+            categories: ['web', 'database'],
+            img: 'asset/sequalaband_cover.png',
+            altKey: 'p3.alt',
+            link: 'https://sequala.bond',
+            external: true
+        },
+        4: {
+            titleKey: 'p4.title',
+            descKey: 'p4.desc',
+            categories: ['web', 'database'],
+            img: 'asset/hope_cover.png',
+            altKey: 'p4.alt',
+            link: 'https://hopemadagascar.cyou',
+            external: true
+        },
+        5: {
+            titleKey: 'p5.title',
+            descKey: 'p5.desc',
+            categories: ['software'],
+            img: 'asset/python_cover.png',
+            altKey: 'p5.alt',
+            link: 'projets/python-meteo.html',
+            external: false
+        },
+        6: {
+            titleKey: 'p6.title',
+            descKey: 'p6.desc',
+            categories: ['software', 'modeling'],
+            img: 'asset/mug_cover.png',
+            altKey: 'p6.alt',
+            link: 'projets/kompas-mug.html',
+            external: false
+        },
+        7: {
+            titleKey: 'p7.title',
+            descKey: 'p7.desc',
+            categories: ['modeling'],
+            img: 'asset/hydrox_cover.png',
+            altKey: 'p7.alt',
+            link: 'projets/hydroxyapatite.html',
+            external: false
+        },
+        8: {
+            titleKey: 'p8.title',
+            descKey: 'p8.desc',
+            categories: ['web'],
+            img: 'asset/meteoko.png',
+            altKey: 'p8.alt',
+            link: 'https://meteoko.netlify.app/',
+            external: true
+        }
+    };
+
+    // Map filter keys to i18n category keys
+    const categoryI18nKeys = {
+        'web': 'portfolio.filter_web',
+        'software': 'portfolio.filter_software',
+        'modeling': 'portfolio.filter_modeling',
+        'database': 'portfolio.filter_database'
+    };
+
     /* ---------- 1. SCROLL PROGRESS BAR ---------- */
     const scrollProgress = document.querySelector('.scroll-progress');
     if (scrollProgress) {
@@ -151,134 +256,102 @@
     const filterBtns = document.querySelectorAll('.filter-btn');
     const portfolioGrid = document.getElementById('portfolio-grid');
 
-    const projects = [
-        {
-            id: 1,
-            title: 'p1.title',
-            desc: 'p1.desc',
-            cat: 'p1.cat',
-            img: 'asset/zyloweb_cover.png',
-            alt: 'p1.alt',
-            filter: ['web'],
-            link: '#home',
-            external: false,
-            onerror: "this.onerror=null;this.src='asset/portfolio-preview.png';"
-        },
-        {
-            id: 2,
-            title: 'p2.title',
-            desc: 'p2.desc',
-            cat: 'p2.cat',
-            img: 'asset/sequalaband_cover.png',
-            alt: 'p2.alt',
-            filter: ['web'],
-            link: '#contact',
-            external: false,
-            onerror: "this.onerror=null;this.src='asset/meteoko.png';"
-        },
-        {
-            id: 3,
-            title: 'p3.title',
-            desc: 'p3.desc',
-            cat: 'p3.cat',
-            img: 'asset/sequalaband_cover.png',
-            alt: 'p3.alt',
-            filter: ['web'],
-            link: '#contact',
-            external: false,
-            onerror: "this.onerror=null;this.src='asset/ticket-platform.svg';"
-        },
-        {
-            id: 4,
-            title: 'p4.title',
-            desc: 'p4.desc',
-            cat: 'p4.cat',
-            img: 'asset/phonebook.svg',
-            alt: 'p4.alt',
-            filter: ['database'],
-            link: 'phonebook/index.html',
-            external: false
-        },
-        {
-            id: 5,
-            title: 'p5.title',
-            desc: 'p5.desc',
-            cat: 'p5.cat',
-            img: 'asset/python_cover.png',
-            alt: 'p5.alt',
-            filter: ['software'],
-            link: 'solar-data/index.html',
-            external: false,
-            onerror: "this.onerror=null;this.src='asset/solar-data.svg';"
-        },
-        {
-            id: 6,
-            title: 'p6.title',
-            desc: 'p6.desc',
-            cat: 'p6.cat',
-            img: 'asset/mug_cover.png',
-            alt: 'p6.alt',
-            filter: ['modeling', 'software'],
-            link: 'mug-plugin/index.html',
-            external: false,
-            onerror: "this.onerror=null;this.src='asset/mug-model.svg';"
-        },
-        {
-            id: 7,
-            title: 'p7.title',
-            desc: 'p7.desc',
-            cat: 'p7.cat',
-            img: 'asset/hydroxyapatite-model.svg',
-            alt: 'p7.alt',
-            filter: ['modeling'],
-            link: 'hydroxyapatite/index.html',
-            external: false,
-            showLink: true
-        },
-        {
-            id: 8,
-            title: 'p8.title',
-            desc: 'p8.desc',
-            cat: 'p8.cat',
-            img: 'asset/crypto-platform.png',
-            alt: 'p8.alt',
-            filter: ['web'],
-            link: 'https://github.com/toni3098',
-            external: true,
-            showLink: true
+    // Mapper les IDs aux filtres (clés internes -> filtres visuels)
+    const projectFilters = {
+        1: ['web', 'database'],
+        2: ['web', 'database'],
+        3: ['web', 'database'],
+        4: ['web', 'database'],
+        5: ['software'],
+        6: ['software', 'modeling'],
+        7: ['modeling'],
+        8: ['web']
+    };
+
+    function getProjects() {
+        const projects = [];
+        for (let i = 1; i <= 8; i++) {
+            const data = projectData[i];
+            const filterKeys = projectFilters[i];
+            projects.push({
+                id: i,
+                titleKey: data.titleKey,
+                descKey: data.descKey,
+                categories: data.categories,
+                img: data.img,
+                altKey: data.altKey,
+                filter: filterKeys,
+                link: data.link,
+                external: data.external
+            });
         }
-    ];
+        return projects;
+    }
 
     function renderProjects(filter = 'all') {
         if (!portfolioGrid) return;
 
+        const projects = getProjects();
         const filtered = filter === 'all'
             ? projects
             : projects.filter(p => p.filter.includes(filter));
 
-        portfolioGrid.innerHTML = filtered.map((project, index) => `
-            <article class="portfolio-box" data-reveal="fade-up" data-delay="${(index % 6) * 100}" data-filter="${project.filter.join(' ')}">
-                <a href="${project.link}" ${project.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="portfolio-link-wrap">
-                    <img src="${project.img}" alt="" ${project.onerror ? `onerror="${project.onerror}"` : ''} data-i18n-alt="${project.alt}">
+        // Get current language dictionary from window.i18n (exposed by i18n.js)
+        const currentLang = (window.i18n && window.i18n.currentLang) || 'en';
+        const dict = (window.I18N && window.I18N[currentLang]) || window.I18N?.en || {};
+
+        function t(key) {
+            return dict[key] || key;
+        }
+
+        // Empty state message
+        if (filtered.length === 0) {
+            const emptyMsg = currentLang === 'fr'
+                ? 'Aucun projet dans cette catégorie'
+                : 'No projects in this category';
+            portfolioGrid.innerHTML = `
+                <div class="portfolio-empty" style="grid-column: 1 / -1; text-align: center; padding: var(--space-8); color: var(--fg-muted);">
+                    <i class="fas fa-folder-open" style="font-size: 3rem; margin-bottom: var(--space-3); opacity: 0.5;"></i>
+                    <p>${emptyMsg}</p>
+                </div>
+            `;
+            return;
+        }
+
+        portfolioGrid.innerHTML = filtered.map((project, index) => {
+            // Generate category badges with i18n keys
+            const categoryBadges = (project.categories || []).map((cat) => {
+                const i18nKey = categoryI18nKeys[cat] || cat;
+                return `<span class="project-category" data-i18n="${i18nKey}">${t(i18nKey)}</span>`;
+            }).join('');
+
+            // Safe fallbacks for missing data
+            const title = t(project.titleKey || `p${project.id}.title`) || `Project ${project.id}`;
+            const desc = t(project.descKey || `p${project.id}.desc`) || '';
+            const alt = t(project.altKey || `p${project.id}.alt`) || title;
+            const link = project.link || '#';
+            const external = project.external !== false;
+            const img = project.img || 'asset/placeholder.png';
+
+            return `
+            <article class="portfolio-box" data-reveal="fade-up" data-delay="${(index % 6) * 100}" data-filter="${(project.filter || []).join(' ')}">
+                <a href="${link}" ${external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="portfolio-link-wrap">
+                    <img src="${img}" alt="${alt}" data-i18n-alt="${project.altKey || ''}" loading="lazy">
                     <div class="portfolio-layer">
-                        <h4 data-i18n="${project.title}">${project.title.replace('.', ' ')}</h4>
-                        <p data-i18n="${project.desc}">${project.desc.replace('.', ' ')}</p>
-                        <span class="project-category" data-i18n="${project.cat}">${project.cat.replace('.', ' ')}</span>
+                        <h4 data-i18n="${project.titleKey || ''}">${title}</h4>
+                        <p class="description" data-i18n="${project.descKey || ''}">${desc}</p>
+                        <div class="portfolio-categories">${categoryBadges}</div>
                         <span class="project-link"><i class="fas fa-arrow-right"></i></span>
                     </div>
                 </a>
             </article>
-        `).join('');
+        `;
+        }).join('');
 
         // Re-observe new elements for reveal
         const newBoxes = portfolioGrid.querySelectorAll('[data-reveal]');
         if (window.revealObserver) {
             newBoxes.forEach(el => window.revealObserver.observe(el));
-        }
-
-        // Translate new elements
-        if (window.translateI18n) {
-            window.translateI18n();
         }
     }
 
@@ -295,8 +368,13 @@
             });
         });
 
-        // Initial render
-        renderProjects('all');
+        // Initial render - wait for i18n to be ready
+        const initPortfolio = async () => {
+            await waitForI18n();
+            renderProjects('all');
+        };
+
+        initPortfolio();
 
         // Make revealObserver global for re-observing
         window.revealObserver = new IntersectionObserver((entries) => {
@@ -442,13 +520,6 @@
             bar.style.animation = '';
         });
     });
-
-    // Expose translate function for i18n
-    window.translateI18n = () => {
-        if (window.i18n && window.i18n.translate) {
-            window.i18n.translate(window.i18n.currentLang);
-        }
-    };
 
     window.counterObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {

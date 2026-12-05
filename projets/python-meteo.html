@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n="project5.page_title">Application Python d'analyse météo | Portfolio Antonio Zafitombo</title>
+
+    <script
+        src="https://kit.fontawesome.com/a36ef09c1e.js"
+        crossorigin="anonymous">
+    </script>
+
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="../index.html" class="logo">Portfolio.</a>
+
+        <ul class="nav-links">
+            <li><a href="../index.html#home" data-i18n="nav.home">Home</a></li>
+            <li><a href="../index.html#about" data-i18n="nav.about">About</a></li>
+            <li><a href="../index.html#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
+            <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <!-- Language switcher -->
+            <div class="lang-switcher" role="group" aria-label="Language">
+                <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label data-i18n-aria="lang.label">
+                    <i class="fa-solid fa-globe"></i>
+                    <i class="fas fa-chevron-down chevron"></i>
+                </button>
+                <div class="lang-menu" role="listbox">
+                    <button type="button" class="lang-option is-active" data-lang="fr" role="option" aria-checked="true"><span>Français</span><i class="fas fa-check check"></i></button>
+                    <button type="button" class="lang-option" data-lang="en" role="option" aria-checked="false"><span>English</span><i class="fas fa-check check"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <section id="project-detail" class="project-detail" aria-labelledby="project-title">
+        <div class="project-container">
+            <!-- Back to portfolio button -->
+            <a href="../index.html#portfolio" class="back-link" data-reveal="fade-right">
+                <i class="fas fa-arrow-left"></i>
+                <span data-i18n="project.back_to_portfolio">Retour au portfolio</span>
+            </a>
+
+            <!-- Project header -->
+            <header class="project-header" data-reveal="fade-up">
+                <h1 id="project-title" class="project-title" data-i18n="p5.title">Application Python d'analyse et de visualisation des données météorologiques</h1>
+
+                <div class="project-badges" data-reveal="fade-up" data-delay="100">
+                    <span class="project-category" data-i18n="portfolio.filter_software">Logiciel</span>
+                </div>
+
+                <div class="project-tech-badges" data-reveal="fade-up" data-delay="200">
+                    <span class="tech-badge" data-i18n="project5.tech.python">Python</span>
+                    <span class="tech-badge" data-i18n="project5.tech.pyqt5">PyQt5</span>
+                    <span class="tech-badge" data-i18n="project5.tech.pandas">Pandas</span>
+                    <span class="tech-badge" data-i18n="project5.tech.numpy">NumPy</span>
+                    <span class="tech-badge" data-i18n="project5.tech.matplotlib">Matplotlib</span>
+                </div>
+            </header>
+
+            <!-- Project content -->
+            <div class="project-content">
+                <!-- Presentation -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project5.section.presentation">Présentation du projet</h2>
+                    <div class="section-content">
+                        <p data-i18n="project5.presentation.p1">Ce projet consiste à concevoir et développer une application desktop dédiée à l'analyse et à la visualisation des données météorologiques issues du profileur de température MTP-5.</p>
+                        <p data-i18n="project5.presentation.p2">Développée en Python, cette solution permet d'étudier l'évolution de la température atmosphérique en fonction du temps et de l'altitude, à partir de mesures réelles collectées durant le mois de juin 2019.</p>
+                        <p data-i18n="project5.presentation.p3">L'application offre une interface graphique permettant d'importer les données, de sélectionner les périodes d'observation, de définir les intervalles d'altitude et de générer automatiquement des représentations graphiques pour faciliter l'interprétation des résultats.</p>
+                    </div>
+                </article>
+
+                <!-- Context and Problem -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project5.section.context">Contexte et problématique</h2>
+                    <div class="section-content">
+                        <p data-i18n="project5.context.p1">L'analyse des données météorologiques nécessite le traitement de grandes quantités de mesures et leur représentation sous une forme facilement interprétable.</p>
+                        <p data-i18n="project5.context.p2">L'objectif était donc de développer un outil capable de simplifier ce processus, en automatisant le traitement des données du MTP-5 et en proposant une visualisation claire des variations de température selon deux dimensions : le temps et l'altitude.</p>
+                    </div>
+                </article>
+
+                <!-- Objectives -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project5.section.objectives">Objectifs du projet</h2>
+                    <div class="section-content">
+                        <ul class="objectives-list" data-i18n="project5.objectives">
+                            <li>Développer une application desktop avec une interface graphique intuitive.</li>
+                            <li>Automatiser l'importation et le traitement des fichiers de mesures MTP-5.</li>
+                            <li>Permettre la sélection personnalisée des intervalles temporels.</li>
+                            <li>Offrir un contrôle sur les plages d'altitude à analyser.</li>
+                            <li>Générer des graphiques scientifiques directement dans l'application.</li>
+                            <li>Faciliter l'exploration et l'interprétation des données météorologiques.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Features -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project5.section.features">Fonctionnalités principales</h2>
+                    <div class="section-content">
+                        <div class="features-grid">
+                            <div class="feature-card" data-reveal="fade-up" data-delay="100">
+                                <div class="feature-number">1</div>
+                                <div class="feature-content">
+                                    <h3 data-i18n="project5.feature.1.title">Importation des données</h3>
+                                    <p data-i18n="project5.feature.1.desc">Possibilité de sélectionner un dossier contenant les fichiers de mesures météorologiques. L'application détecte les fichiers texte disponibles et facilite leur sélection.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card" data-reveal="fade-up" data-delay="200">
+                                <div class="feature-number">2</div>
+                                <div class="feature-content">
+                                    <h3 data-i18n="project5.feature.2.title">Filtrage temporel et altitudinal</h3>
+                                    <p data-i18n="project5.feature.2.desc">Configuration personnalisée des heures de début et de fin ainsi que des limites inférieures et supérieures d'altitude.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card" data-reveal="fade-up" data-delay="300">
+                                <div class="feature-number">3</div>
+                                <div class="feature-content">
+                                    <h3 data-i18n="project5.feature.3.title">Visualisation linéaire</h3>
+                                    <p data-i18n="project5.feature.3.desc">Génération de graphiques représentant l'évolution de la température au cours du temps pour différentes altitudes.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card" data-reveal="fade-up" data-delay="400">
+                                <div class="feature-number">4</div>
+                                <div class="feature-content">
+                                    <h3 data-i18n="project5.feature.4.title">Visualisation par contours</h3>
+                                    <p data-i18n="project5.feature.4.desc">Création de cartes de contours colorées permettant d'observer la distribution de la température en fonction du temps et de l'altitude.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card" data-reveal="fade-up" data-delay="500">
+                                <div class="feature-number">5</div>
+                                <div class="feature-content">
+                                    <h3 data-i18n="project5.feature.5.title">Navigation interactive</h3>
+                                    <p data-i18n="project5.feature.5.desc">Intégration d'une barre d'outils Matplotlib permettant de zoomer, déplacer et explorer les graphiques.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card" data-reveal="fade-up" data-delay="600">
+                                <div class="feature-number">6</div>
+                                <div class="feature-content">
+                                    <h3 data-i18n="project5.feature.6.title">Gestion des erreurs</h3>
+                                    <p data-i18n="project5.feature.6.desc">Vérification des intervalles sélectionnés et affichage de notifications pour accompagner l'utilisateur pendant l'utilisation de l'application.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Detail Images -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project5.section.screenshots">Captures d'écran</h2>
+                    <div class="section-content">
+                        <div class="screenshots-grid">
+                            <figure class="screenshot-item" data-reveal="fade-up">
+                                <img src="../asset/python_detail_1.png" alt="Interface principale de l'application" data-i18n-alt="project5.screenshot.1.alt" loading="lazy">
+                                <figcaption data-i18n="project5.screenshot.1.caption">Interface principale avec sélection du dossier de données</figcaption>
+                            </figure>
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="100">
+                                <img src="../asset/python_detail_2.png" alt="Graphique linéaire de température" data-i18n-alt="project5.screenshot.2.alt" loading="lazy">
+                                <figcaption data-i18n="project5.screenshot.2.caption">Visualisation linéaire de l'évolution de la température</figcaption>
+                            </figure>
+                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="200">
+                                <img src="../asset/python_detail_3.png" alt="Carte de contours de température" data-i18n-alt="project5.screenshot.3.alt" loading="lazy">
+                                <figcaption data-i18n="project5.screenshot.3.caption">Carte de contours colorée température / temps / altitude</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Technologies -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project5.section.technologies">Technologies utilisées</h2>
+                    <div class="section-content">
+                        <div class="tech-grid">
+                            <div class="tech-item" data-reveal="fade-up">
+                                <div class="tech-name" data-i18n="project5.tech.python">Python</div>
+                                <div class="tech-desc" data-i18n="project5.tech.python.desc">Langage principal de développement</div>
+                            </div>
+                            <div class="tech-item" data-reveal="fade-up" data-delay="100">
+                                <div class="tech-name" data-i18n="project5.tech.pyqt5">PyQt5</div>
+                                <div class="tech-desc" data-i18n="project5.tech.pyqt5.desc">Conception de l'interface graphique</div>
+                            </div>
+                            <div class="tech-item" data-reveal="fade-up" data-delay="200">
+                                <div class="tech-name" data-i18n="project5.tech.pandas">Pandas</div>
+                                <div class="tech-desc" data-i18n="project5.tech.pandas.desc">Lecture, manipulation et traitement des données</div>
+                            </div>
+                            <div class="tech-item" data-reveal="fade-up" data-delay="300">
+                                <div class="tech-name" data-i18n="project5.tech.numpy">NumPy</div>
+                                <div class="tech-desc" data-i18n="project5.tech.numpy.desc">Opérations numériques et manipulation des tableaux</div>
+                            </div>
+                            <div class="tech-item" data-reveal="fade-up" data-delay="400">
+                                <div class="tech-name" data-i18n="project5.tech.matplotlib">Matplotlib</div>
+                                <div class="tech-desc" data-i18n="project5.tech.matplotlib.desc">Création et intégration des visualisations scientifiques</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Results -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project5.section.results">Résultat obtenu</h2>
+                    <div class="section-content">
+                        <p data-i18n="project5.results.p1">Le projet a abouti à une application desktop fonctionnelle capable de traiter des fichiers de mesures MTP-5 et de produire différentes représentations graphiques des variations de température atmosphérique.</p>
+                        <p data-i18n="project5.results.p2">Cette réalisation met en pratique des compétences en programmation Python, en traitement de données scientifiques, en conception d'interfaces graphiques et en visualisation de données.</p>
+                    </div>
+                </article>
+
+                <!-- Skills -->
+                <article class="project-section" data-reveal="fade-up">
+                    <h2 class="section-title" data-i18n="project5.section.skills">Compétences développées</h2>
+                    <div class="section-content">
+                        <ul class="skills-tags" data-i18n="project5.skills">
+                            <li>Développement d'applications desktop</li>
+                            <li>Programmation orientée objet avec Python</li>
+                            <li>Manipulation et traitement de données</li>
+                            <li>Création de visualisations scientifiques</li>
+                            <li>Conception d'interfaces graphiques</li>
+                            <li>Gestion des fichiers et validation des données</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <p class="footer-copyright">&copy; 2025 Antonio Zafitombo. Built with passion.</p>
+            <div class="footer-links">
+                <a href="../index.html#home" data-i18n="nav.home">Home</a>
+                <a href="../index.html#about" data-i18n="nav.about">About</a>
+                <a href="../index.html#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+                <a href="../index.html#contact" data-i18n="nav.contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../i18n.js"></script>
+    <script src="../main.js"></script>
+    <script src="../nav.js"></script>
+</body>
+
+</html>

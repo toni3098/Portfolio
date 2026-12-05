@@ -17,6 +17,14 @@
     <!-- ==================== NAVBAR (Simplified) ==================== -->
     <nav class="navbar" aria-label="Main navigation">
         <a href="#home" class="logo" aria-label="Back to top">Portfolio.</a>
+
+        <ul class="nav-links">
+            <li><a href="#home" data-i18n="nav.home">Home</a></li>
+            <li><a href="#about" data-i18n="nav.about">About</a></li>
+            <li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
         <div class="nav-actions">
             <!-- Language switcher -->
             <div class="lang-switcher" role="group" aria-label="Language">
@@ -93,7 +101,7 @@
                         <div class="float-card card-3" data-tooltip="COMSOL Multiphysics">
                             <i class="fas fa-cube"></i>
                         </div>
-                        <div class="float-card card-4" data-tooltip="Databases & Cloud">
+                        <div class="float-card card-4" data-tooltip="Database">
                             <i class="fas fa-database"></i>
                         </div>
                     </div>
@@ -255,22 +263,6 @@
                 <span class="trigger-text"><i class="fas fa-envelope"></i> Me contacter</span>
                 <i class="fas fa-chevron-down trigger-icon"></i>
             </button>
-
-            <!-- Suivez-moi centered -->
-            <div class="contact-social" data-reveal="fade-up" data-delay="500">
-                <h3 data-i18n="contact.connect" style="display: inline-block; margin-bottom: 1rem;">Suivez-moi</h3>
-                <div class="social-links" style="justify-content: center; gap: 1.5rem;">
-                    <a href="https://github.com/toni3098" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
-                        <i class="fa-brands fa-github"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/antonio-zafitombo-546069431" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
-                        <i class="fa-brands fa-linkedin"></i>
-                    </a>
-                    <a href="mailto:antoniozafitombo316@gmail.com" class="social-btn" aria-label="Email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                </div>
-            </div>
         </div>
 
         <!-- Collapsible contact form -->
@@ -334,11 +326,16 @@
     <footer class="footer" role="contentinfo">
         <div class="footer-content">
             <p class="footer-copyright">&copy; 2025 Antonio Zafitombo. Built with passion.</p>
-            <div class="footer-links">
-                <a href="#home" data-i18n="nav.home">Home</a>
-                <a href="#about" data-i18n="nav.about">About</a>
-                <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-                <a href="#contact" data-i18n="nav.contact">Contact</a>
+            <div class="social-links">
+                <a href="https://github.com/toni3098" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/antonio-zafitombo-546069431" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+                <a href="mailto:antoniozafitombo316@gmail.com" class="social-btn" aria-label="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
             </div>
         </div>
     </footer>

@@ -7,29 +7,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="about.page_title">About | Portfolio Zafitombo Antonio</title>
     <script src="https://kit.fontawesome.com/a36ef09c1e.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="../css/about.css">
+    <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/lang.css">
 </head>
 
 <body>
     <nav class="navbar">
         <a href="../index.html" class="logo">Portfolio.</a>
-        <ul>
+
+        <ul class="nav-links">
             <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
             <li class="active"><a href="about.html" data-i18n="nav.about">About</a></li>
             <li><a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a></li>
             <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
         </ul>
 
-        <!-- Language switcher -->
-        <div class="lang-switcher" role="group" aria-label="Language">
-            <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label data-i18n-aria="lang.label">
-                <i class="fa-solid fa-globe"></i>
-                <i class="fas fa-chevron-down chevron"></i>
-            </button>
-            <div class="lang-menu" role="listbox">
-                <button type="button" class="lang-option is-active" data-lang="fr" role="option" aria-checked="true"><span>Français</span><i class="fas fa-check check"></i></button>
-                <button type="button" class="lang-option" data-lang="en" role="option" aria-checked="false"><span>English</span><i class="fas fa-check check"></i></button>
+        <div class="nav-actions">
+            <!-- Language switcher -->
+            <div class="lang-switcher" role="group" aria-label="Language">
+                <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label data-i18n-aria="lang.label">
+                    <i class="fa-solid fa-globe"></i>
+                    <i class="fas fa-chevron-down chevron"></i>
+                </button>
+                <div class="lang-menu" role="listbox">
+                    <button type="button" class="lang-option is-active" data-lang="fr" role="option" aria-checked="true"><span>Français</span><i class="fas fa-check check"></i></button>
+                    <button type="button" class="lang-option" data-lang="en" role="option" aria-checked="false"><span>English</span><i class="fas fa-check check"></i></button>
+                </div>
             </div>
         </div>
     </nav>

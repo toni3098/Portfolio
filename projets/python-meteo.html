@@ -163,15 +163,21 @@
                     <div class="section-content">
                         <div class="screenshots-grid">
                             <figure class="screenshot-item" data-reveal="fade-up">
-                                <img src="../asset/python_detail_1.png" alt="Interface principale de l'application" data-i18n-alt="project5.screenshot.1.alt" loading="lazy">
+                                <a href="#screenshot-1" class="screenshot-link">
+                                    <img src="../asset/python_detail_1.png" alt="Interface principale de l'application" data-i18n-alt="project5.screenshot.1.alt" loading="lazy">
+                                </a>
                                 <figcaption data-i18n="project5.screenshot.1.caption">Interface principale avec sélection du dossier de données</figcaption>
                             </figure>
                             <figure class="screenshot-item" data-reveal="fade-up" data-delay="100">
-                                <img src="../asset/python_detail_2.png" alt="Graphique linéaire de température" data-i18n-alt="project5.screenshot.2.alt" loading="lazy">
+                                <a href="#screenshot-2" class="screenshot-link">
+                                    <img src="../asset/python_detail_2.png" alt="Graphique linéaire de température" data-i18n-alt="project5.screenshot.2.alt" loading="lazy">
+                                </a>
                                 <figcaption data-i18n="project5.screenshot.2.caption">Visualisation linéaire de l'évolution de la température</figcaption>
                             </figure>
                             <figure class="screenshot-item" data-reveal="fade-up" data-delay="200">
-                                <img src="../asset/python_detail_3.png" alt="Carte de contours de température" data-i18n-alt="project5.screenshot.3.alt" loading="lazy">
+                                <a href="#screenshot-3" class="screenshot-link">
+                                    <img src="../asset/python_detail_3.png" alt="Carte de contours de température" data-i18n-alt="project5.screenshot.3.alt" loading="lazy">
+                                </a>
                                 <figcaption data-i18n="project5.screenshot.3.caption">Carte de contours colorée température / temps / altitude</figcaption>
                             </figure>
                         </div>
@@ -216,6 +222,11 @@
                     </div>
                 </article>
 
+                <!-- Screenshot anchors for lightbox -->
+                <a href="#screenshot-1" class="screenshot-anchor" style="display:none">screenshot-1</a>
+                <a href="#screenshot-2" class="screenshot-anchor" style="display:none">screenshot-2</a>
+                <a href="#screenshot-3" class="screenshot-anchor" style="display:none">screenshot-3</a>
+
                 <!-- Skills -->
                 <article class="project-section" data-reveal="fade-up">
                     <h2 class="section-title" data-i18n="project5.section.skills">Compétences développées</h2>
@@ -249,6 +260,53 @@
     <script src="../i18n.js"></script>
     <script src="../main.js"></script>
     <script src="../nav.js"></script>
+    <!-- Lightbox for project screenshots -->
+    <script>
+        // Initialize lightbox for all screenshot links in this page
+        document.addEventListener('DOMContentLoaded', () => {
+            const screenshotLinks = document.querySelectorAll('.screenshot-link');
+            const lightbox = document.createElement('div');
+            lightbox.id = 'project-lightbox';
+            lightbox.innerHTML = `
+                <div class="lightbox-content">
+                    <img src="" alt="Agrandissement de la capture d'écran" style="max-width:90vw; max-height:80vh; display:block; margin:auto;">
+                    <a href="#" class="lightbox-close" aria-label="Fermer">×</a>
+                </div>
+            `;
+            document.body.appendChild(lightbox);
+
+            // Close button
+            lightbox.querySelector('.lightbox-close').addEventListener('click', (e) => {
+                e.preventDefault();
+                lightbox.style.display = 'none';
+            });
+
+            // Click outside to close
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.style.display = 'none';
+                }
+            });
+
+            // Keyboard ESC to close
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.style.display !== 'none') {
+                    lightbox.style.display = 'none';
+                }
+            });
+
+            // Handle screenshot links
+            screenshotLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const imgSrc = link.querySelector('img').src;
+                    const lightboxImg = lightbox.querySelector('img');
+                    lightboxImg.src = imgSrc;
+                    lightbox.style.display = 'block';
+                });
+            });
+        });
+    </script>
 </body>
 
 </html>

@@ -339,6 +339,7 @@ section {
     position: relative;
     color: transparent;
     -webkit-text-stroke: 1px var(--accent);
+    background-clip: text;
 }
 
 .section-divider {
@@ -664,6 +665,7 @@ section {
     position: relative;
     width: 400px;
     height: 400px;
+    margin-top: 40px;
 }
 
 .profile-ring {
@@ -1325,7 +1327,7 @@ section {
     font-size: var(--fs-sm);
     font-weight: 600;
     transition: all var(--transition-base);
-    margin: var(--space-2) auto var(--space-5);
+    margin: var(--space-2) auto var(--space-2);
 }
 
 .contact-trigger:hover {

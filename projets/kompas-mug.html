@@ -190,16 +190,22 @@
                     <h2 class="section-title" data-i18n="project6.section.screenshots">Captures d'écran</h2>
                     <div class="section-content">
                         <div class="screenshots-grid">
-                            <figure class="screenshot-item" data-reveal="fade-up">
-                                <img src="../asset/mug_detail_1.png" alt="Interface Windows Forms du plugin" data-i18n-alt="project6.screenshot.1.alt" loading="lazy">
+                            <figure id="screenshot-1" class="screenshot-item" data-reveal="fade-up">
+                                <a href="#screenshot-1" class="screenshot-link">
+                                    <img src="../asset/mug_detail_1.png" alt="Interface Windows Forms du plugin" data-i18n-alt="project6.screenshot.1.alt" loading="lazy">
+                                </a>
                                 <figcaption data-i18n="project6.screenshot.1.caption">Interface de configuration Windows Forms avec paramètres du mug</figcaption>
                             </figure>
-                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="100">
-                                <img src="../asset/mug_detail_2.png" alt="Modèle 3D généré dans KOMPAS-3D" data-i18n-alt="project6.screenshot.2.alt" loading="lazy">
+                            <figure id="screenshot-2" class="screenshot-item" data-reveal="fade-up" data-delay="100">
+                                <a href="#screenshot-2" class="screenshot-link">
+                                    <img src="../asset/mug_detail_2.png" alt="Modèle 3D généré dans KOMPAS-3D" data-i18n-alt="project6.screenshot.2.alt" loading="lazy">
+                                </a>
                                 <figcaption data-i18n="project6.screenshot.2.caption">Modèle 3D du mug généré automatiquement dans KOMPAS-3D</figcaption>
                             </figure>
-                            <figure class="screenshot-item" data-reveal="fade-up" data-delay="200">
-                                <img src="../asset/mug_detail_3.png" alt="Modèle avec couvercle et soucoupe" data-i18n-alt="project6.screenshot.3.alt" loading="lazy">
+                            <figure id="screenshot-3" class="screenshot-item" data-reveal="fade-up" data-delay="200">
+                                <a href="#screenshot-3" class="screenshot-link">
+                                    <img src="../asset/mug_detail_3.png" alt="Modèle avec couvercle et soucoupe" data-i18n-alt="project6.screenshot.3.alt" loading="lazy">
+                                </a>
                                 <figcaption data-i18n="project6.screenshot.3.caption">Mug avec options couvercle et soucoupe activées</figcaption>
                             </figure>
                         </div>
@@ -322,6 +328,53 @@
     <script src="../i18n.js"></script>
     <script src="../main.js"></script>
     <script src="../nav.js"></script>
+    <!-- Lightbox for project screenshots -->
+    <script>
+        // Initialize lightbox for all screenshot links in this page
+        document.addEventListener('DOMContentLoaded', () => {
+            const screenshotLinks = document.querySelectorAll('.screenshot-link');
+            const lightbox = document.createElement('div');
+            lightbox.id = 'project-lightbox';
+            lightbox.innerHTML = `
+                <div class="lightbox-content">
+                    <img src="" alt="Agrandissement de la capture d'écran" style="max-width:90vw; max-height:80vh; display:block; margin:auto;">
+                    <a href="#" class="lightbox-close" aria-label="Fermer">×</a>
+                </div>
+            `;
+            document.body.appendChild(lightbox);
+
+            // Close button
+            lightbox.querySelector('.lightbox-close').addEventListener('click', (e) => {
+                e.preventDefault();
+                lightbox.style.display = 'none';
+            });
+
+            // Click outside to close
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.style.display = 'none';
+                }
+            });
+
+            // Keyboard ESC to close
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.style.display !== 'none') {
+                    lightbox.style.display = 'none';
+                }
+            });
+
+            // Handle screenshot links
+            screenshotLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const imgSrc = link.querySelector('img').src;
+                    const lightboxImg = lightbox.querySelector('img');
+                    lightboxImg.src = imgSrc;
+                    lightbox.style.display = 'block';
+                });
+            });
+        });
+    </script>
 </body>
 
 </html>

@@ -20,7 +20,22 @@
             const link = img.closest('a[data-lightbox]');
             const src = img.getAttribute('src');
             const alt = img.getAttribute('alt') || '';
-            const caption = link ? link.getAttribute('data-caption') || '' : '';
+
+            // Chercher le caption dans le figcaption sibling du lien
+            let caption = '';
+            if (link) {
+                const figure = link.closest('figure');
+                if (figure) {
+                    const figcaption = figure.querySelector('figcaption');
+                    if (figcaption) {
+                        caption = figcaption.textContent.trim();
+                    }
+                }
+                // Fallback sur data-caption si pas de figcaption
+                if (!caption) {
+                    caption = link.getAttribute('data-caption') || '';
+                }
+            }
             images.push({ src, alt, caption });
         });
 

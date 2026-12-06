@@ -17,9 +17,10 @@
         // Construire la liste d'images à partir du DOM
         const images = [];
         clickableImages.forEach(img => {
+            const link = img.closest('a[data-lightbox]');
             const src = img.getAttribute('src');
             const alt = img.getAttribute('alt') || '';
-            const caption = img.getAttribute('data-caption') || '';
+            const caption = link ? link.getAttribute('data-caption') || '' : '';
             images.push({ src, alt, caption });
         });
 

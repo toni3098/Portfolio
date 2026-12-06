@@ -124,7 +124,6 @@
     <section id="about" class="about" aria-labelledby="about-title">
         <div class="section-header" data-reveal="fade-up">
             <h2 id="about-title" class="section-title" data-i18n-html="about.title">About <span>Me</span></h2>
-            <div class="section-divider"><span></span></div>
         </div>
 
         <div class="about-content">
@@ -189,20 +188,12 @@
                 </div>
             </div>
         </div>
-
-        <div class="about-cta" data-reveal="fade-up" data-delay="300">
-            <a href="asset/CV_Antonio_ZAFITOMBO.pdf" class="btn btn-primary" data-i18n="cv.download" download>
-                <i class="fas fa-file-alt"></i>
-                <span>Download Full CV</span>
-            </a>
-        </div>
     </section>
 
     <!-- ==================== PORTFOLIO SECTION ==================== -->
     <section id="portfolio" class="portfolio" aria-labelledby="portfolio-title">
         <div class="section-header" data-reveal="fade-up">
             <h2 id="portfolio-title" class="section-title" data-i18n-html="portfolio.title">My <span>Portfolio</span></h2>
-            <div class="section-divider"><span></span></div>
         </div>
 
         <div class="portfolio-filter" data-reveal="fade-up" data-delay="100" role="tablist" aria-label="Project filters">
@@ -234,7 +225,6 @@
 
         <div class="section-header" data-reveal="fade-up">
             <h2 id="contact-title" class="section-title" data-i18n-html="contact.title">Contactez-moi</h2>
-            <div class="section-divider"><span></span></div>
         </div>
 
         <div class="contact-content">
@@ -254,77 +244,8 @@
                         <a href="tel:+261344347349">+261 34 43 473 49</a>
                     </div>
                 </div>
-                <div class="method-card" data-delay="300">
-                    <div class="method-icon"><i class="fas fa-map-marker-alt"></i></div>
-                    <div class="method-content">
-                        <h3 data-i18n="contact.method_location">Localisation</h3>
-                        <address>Lot VT 29 Ter CA, Ambohipo<br>Antananarivo, Madagascar</address>
-                    </div>
-                </div>
             </div>
 
-            <!-- "Me contacter" button -->
-            <button type="button" class="contact-trigger" aria-expanded="false" aria-controls="contact-form" data-i18n="contact.trigger" data-reveal="fade-up" data-delay="400">
-                <span class="trigger-text"><i class="fas fa-envelope"></i> Me contacter</span>
-                <i class="fas fa-chevron-down trigger-icon"></i>
-            </button>
-        </div>
-
-        <!-- Collapsible contact form -->
-        <div class="contact-form-wrapper" data-reveal="fade-left">
-            <div id="contact-form" class="contact-form" hidden>
-                <form action="mailto:antoniozafitombo316@gmail.com" method="POST" enctype="text/plain" class="form" novalidate>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="name" class="form-label" data-i18n="contact.ph_name">Full Name</label>
-                            <div class="input-wrapper">
-                                <i class="fas fa-user input-icon"></i>
-                                <input type="text" id="name" name="name" placeholder=" " required autocomplete="name">
-                                <span class="input-border"></span>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="email" class="form-label" data-i18n="contact.ph_email">Email Address</label>
-                            <div class="input-wrapper">
-                                <i class="fas fa-envelope input-icon"></i>
-                                <input type="email" id="email" name="email" placeholder=" " required autocomplete="email">
-                                <span class="input-border"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="phone" class="form-label" data-i18n="contact.ph_phone">Phone Number</label>
-                            <div class="input-wrapper">
-                                <i class="fas fa-phone input-icon"></i>
-                                <input type="tel" id="phone" name="phone" placeholder=" " autocomplete="tel">
-                                <span class="input-border"></span>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject" class="form-label" data-i18n="contact.ph_subject">Subject</label>
-                            <div class="input-wrapper">
-                                <i class="fas fa-tag input-icon"></i>
-                                <input type="text" id="subject" name="subject" placeholder=" ">
-                                <span class="input-border"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group form-group-full">
-                        <label for="message" class="form-label" data-i18n="contact.ph_message">Your Message</label>
-                        <div class="input-wrapper textarea-wrapper">
-                            <i class="fas fa-comment input-icon"></i>
-                            <textarea id="message" name="message" rows="6" placeholder=" " required></textarea>
-                            <span class="input-border"></span>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-submit" data-i18n="contact.submit">
-                        <span class="btn-text"><i class="fas fa-paper-plane"></i> Send Message</span>
-                        <span class="btn-loader" aria-hidden="true"><i class="fas fa-spinner fa-spin"></i></span>
-                    </button>
-                </form>
-            </div>
-        </div>
     </section>
 
     <!-- ==================== FOOTER ==================== -->

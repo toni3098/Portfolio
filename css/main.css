@@ -337,8 +337,9 @@ section {
 
 .section-title span {
     position: relative;
-    color: transparent;
-    -webkit-text-stroke: 1px var(--accent);
+    background: linear-gradient(135deg, var(--accent) 0%, #a8e65d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
@@ -551,7 +552,7 @@ html.js [data-reveal].is-visible {
 }
 
 .hero-bio {
-    font-size: var(--fs-sm);
+    font-size: 0.95rem;
     color: var(--fg-muted);
     max-width: 460px;
     margin-bottom: var(--space-5);
@@ -865,7 +866,7 @@ html.js [data-reveal].is-visible {
 }
 
 .about-text p {
-    font-size: var(--fs-sm);
+    font-size: 0.95rem;
     color: var(--fg-secondary);
     margin-bottom: var(--space-3);
     line-height: 1.7;
@@ -1392,6 +1393,7 @@ html.js [data-reveal].is-visible {
 .contact {
     background: linear-gradient(180deg, var(--bg-primary) 0%, #1a2028 100%);
     overflow: hidden;
+    min-height: auto;
 }
 
 .contact-bg {
@@ -1432,7 +1434,6 @@ html.js [data-reveal].is-visible {
     max-width: 800px;
     margin: 0 auto;
     width: 100%;
-    flex: 1;
 }
 
 /* Method Cards Horizontal */

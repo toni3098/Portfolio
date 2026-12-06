@@ -178,6 +178,14 @@ const I18N = {
         "project5.results.p1": "The project resulted in a functional desktop application capable of processing MTP-5 measurement files and producing various graphical representations of atmospheric temperature variations.",
         "project5.results.p2": "This achievement demonstrates skills in Python programming, scientific data processing, graphical interface design, and data visualization.",
         "project5.skills": "Desktop application development.;Object-oriented programming with Python.;Data manipulation and processing.;Scientific visualization creation.;Graphical interface design.;File handling and data validation.",
+        "project5.section.presentation": "Project Overview",
+        "project5.section.context": "Context & Problem",
+        "project5.section.objectives": "Objectives",
+        "project5.section.features": "Key Features",
+        "project5.section.screenshots": "Screenshots",
+        "project5.section.technologies": "Technologies Used",
+        "project5.section.results": "Results",
+        "project5.section.skills": "Skills Developed",
 
         /* ---------- project 6: KOMPAS-3D Mug ---------- */
         "project6.page_title": "KOMPAS-3D Plugin: Parametric 3D Mug Modeling | Portfolio Antonio Zafitombo",
@@ -237,9 +245,20 @@ const I18N = {
         "project6.tests.performance.title": "Performance Tests",
         "project6.tests.performance.desc": "Observation of model generation time and memory consumption during successive builds.",
         "project6.tests.results": "Measurements show most model generations complete in approximately 2-3 seconds in the test environment.",
+        "project6.tests.p1": "Several test levels were conducted to verify the plugin's reliability.",
         "project6.results.p1": "The project resulted in a functional plugin for automatically generating 3D mug models directly in KOMPAS-3D.",
         "project6.results.p2": "This solution demonstrates the value of automation in CAD software and applies skills in object-oriented programming, software design, parametric modeling, and API integration.",
         "project6.skills": "C# software development.;Object-oriented programming.;Graphical interface design.;External API integration.;Parametric 3D modeling.;CAD operation automation.;UML design and software architecture.;Unit and functional testing.;Performance analysis.",
+        "project6.section.presentation": "Project Overview",
+        "project6.section.context": "Context & Problem",
+        "project6.section.objectives": "Objectives",
+        "project6.section.features": "Key Features",
+        "project6.section.architecture": "Architecture & Technical Design",
+        "project6.section.screenshots": "Screenshots",
+        "project6.section.technologies": "Technologies Used",
+        "project6.section.tests": "Tests & Validation",
+        "project6.section.results": "Results",
+        "project6.section.skills": "Skills Developed",
 
         /* ---------- project 7: Hydroxyapatite Simulation ---------- */
         "project7.page_title": "COMSOL Simulation: Hydroxyapatite Microhardness + MWCNT | Portfolio Antonio Zafitombo",
@@ -299,7 +318,16 @@ const I18N = {
         "project7.final_result.p1": "The project produced a set of 3D numerical models reproducing microhardness tests on hydroxyapatite-based ceramic composites.",
         "project7.final_result.p2": "The study analyzed the influence of porosity, carbon nanotube concentration, and indenter type on material mechanical properties.",
         "project7.final_result.p3": "Results highlight Vickers method's superior stability and confirm the benefit of MWCNT for improving hydroxyapatite mechanical properties.",
-        "project7.skills": "Numerical simulation and 3D modeling.;Java programming.;Advanced COMSOL Multiphysics usage.;Finite Element Method (FEM).;Scientific simulation automation.;Material mechanical properties analysis.;Porous structure modeling.;Hardness measurement method comparison.;Numerical validation against experimental results.;Materials engineering R&D."
+        "project7.skills": "Numerical simulation and 3D modeling.;Java programming.;Advanced COMSOL Multiphysics usage.;Finite Element Method (FEM).;Scientific simulation automation.;Material mechanical properties analysis.;Porous structure modeling.;Hardness measurement method comparison.;Numerical validation against experimental results.;Materials engineering R&D.",
+        "project7.section.presentation": "Project Overview",
+        "project7.section.context": "Context & Problem",
+        "project7.section.objectives": "Objectives",
+        "project7.section.methodology": "Methodology & Simulation Steps",
+        "project7.section.screenshots": "Simulation Results",
+        "project7.section.technologies": "Technologies Used",
+        "project7.section.results": "Results & Observations",
+        "project7.section.final_result": "Final Result",
+        "project7.section.skills": "Skills Developed",
     },
 
     fr: {
@@ -465,6 +493,14 @@ const I18N = {
         "project5.results.p1": "Le projet a abouti à une application desktop fonctionnelle capable de traiter des fichiers de mesures MTP-5 et de produire différentes représentations graphiques des variations de température atmosphérique.",
         "project5.results.p2": "Cette réalisation met en pratique des compétences en programmation Python, en traitement de données scientifiques, en conception d'interfaces graphiques et en visualisation de données.",
         "project5.skills": "Développement d'applications desktop.;Programmation orientée objet avec Python.;Manipulation et traitement de données.;Création de visualisations scientifiques.;Conception d'interfaces graphiques.;Gestion des fichiers et validation des données.",
+        "project5.section.presentation": "Présentation du projet",
+        "project5.section.context": "Contexte et problématique",
+        "project5.section.objectives": "Objectifs du projet",
+        "project5.section.features": "Fonctionnalités principales",
+        "project5.section.screenshots": "Captures d'écran",
+        "project5.section.technologies": "Technologies utilisées",
+        "project5.section.results": "Résultat obtenu",
+        "project5.section.skills": "Compétences développées",
 
         /* ---------- project 6: KOMPAS-3D Mug ---------- */
         "project6.page_title": "Plugin KOMPAS-3D : modélisation 3D paramétrique de mugs | Portfolio Antonio Zafitombo",
@@ -524,9 +560,20 @@ const I18N = {
         "project6.tests.performance.title": "Tests de performance",
         "project6.tests.performance.desc": "Observation du temps de génération des modèles et de la consommation de mémoire lors de constructions successives.",
         "project6.tests.results": "Les mesures réalisées montrent que la majorité des générations de modèles s'effectuent en environ 2 à 3 secondes dans l'environnement de test utilisé.",
+        "project6.tests.p1": "Plusieurs niveaux de tests ont été réalisés afin de vérifier la fiabilité du plugin.",
         "project6.results.p1": "Le projet a abouti à la réalisation d'un plugin fonctionnel permettant de générer automatiquement des modèles 3D de mugs directement dans KOMPAS-3D.",
         "project6.results.p2": "Cette solution démontre l'intérêt de l'automatisation dans les logiciels de conception assistée par ordinateur et met en pratique des compétences en programmation orientée objet, en conception logicielle, en modélisation paramétrique et en intégration d'API.",
         "project6.skills": "Développement logiciel en C#.;Programmation orientée objet.;Conception d'interfaces graphiques.;Intégration et utilisation d'API externes.;Modélisation 3D paramétrique.;Automatisation des opérations de CAO.;Conception UML et architecture logicielle.;Tests unitaires et fonctionnels.;Analyse des performances.",
+        "project6.section.presentation": "Présentation du projet",
+        "project6.section.context": "Contexte et problématique",
+        "project6.section.objectives": "Objectifs du projet",
+        "project6.section.features": "Fonctionnalités principales",
+        "project6.section.architecture": "Architecture et conception technique",
+        "project6.section.screenshots": "Captures d'écran",
+        "project6.section.technologies": "Technologies et outils utilisés",
+        "project6.section.tests": "Tests et validation",
+        "project6.section.results": "Résultat obtenu",
+        "project6.section.skills": "Compétences développées",
 
         /* ---------- project 7: Hydroxyapatite Simulation ---------- */
         "project7.page_title": "Simulation COMSOL : microdureté hydroxyapatite + MWCNT | Portfolio Antonio Zafitombo",
@@ -586,7 +633,16 @@ const I18N = {
         "project7.final_result.p1": "Le projet a abouti à la réalisation d'un ensemble de modèles numériques tridimensionnels permettant de reproduire les essais de microdureté sur des composites céramiques à base d'hydroxyapatite.",
         "project7.final_result.p2": "L'étude a permis d'analyser l'influence de la porosité, de la concentration en nanotubes de carbone et du type d'indenteur sur les propriétés mécaniques du matériau.",
         "project7.final_result.p3": "Les résultats mettent en évidence la meilleure stabilité de la méthode Vickers et confirment l'intérêt des nanotubes de carbone multiparois pour améliorer les propriétés mécaniques de l'hydroxyapatite.",
-        "project7.skills": "Simulation numérique et modélisation 3D.;Programmation Java.;Utilisation avancée de COMSOL Multiphysics.;Méthode des éléments finis (FEM).;Automatisation des simulations scientifiques.;Analyse des propriétés mécaniques des matériaux.;Modélisation des structures poreuses.;Étude comparative des méthodes de mesure de dureté.;Validation numérique par confrontation aux résultats expérimentaux.;Recherche et développement en ingénierie des matériaux."
+        "project7.skills": "Simulation numérique et modélisation 3D.;Programmation Java.;Utilisation avancée de COMSOL Multiphysics.;Méthode des éléments finis (FEM).;Automatisation des simulations scientifiques.;Analyse des propriétés mécaniques des matériaux.;Modélisation des structures poreuses.;Étude comparative des méthodes de mesure de dureté.;Validation numérique par confrontation aux résultats expérimentaux.;Recherche et développement en ingénierie des matériaux.",
+        "project7.section.presentation": "Présentation du projet",
+        "project7.section.context": "Contexte et problématique",
+        "project7.section.objectives": "Objectifs du projet",
+        "project7.section.methodology": "Méthodologie et étapes de simulation",
+        "project7.section.screenshots": "Résultats de simulation",
+        "project7.section.technologies": "Technologies et outils utilisés",
+        "project7.section.results": "Résultats et observations",
+        "project7.section.final_result": "Résultat obtenu",
+        "project7.section.skills": "Compétences développées"
     }
 };
 

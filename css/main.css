@@ -1888,7 +1888,6 @@ html.js [data-reveal].is-visible {
     font-size: var(--fs-sm);
     font-weight: 500;
     transition: all var(--transition-base);
-    backdrop-filter: blur(10px);
     margin-bottom: var(--space-5);
     width: fit-content;
 }
@@ -1904,7 +1903,6 @@ html.js [data-reveal].is-visible {
 .project-header {
     margin-bottom: 3rem;
     padding-bottom: var(--space-5);
-    border-bottom: 1px solid var(--border);
 }
 
 .project-title {
@@ -1978,14 +1976,11 @@ html.js [data-reveal].is-visible {
 
 .project-section {
     padding: var(--space-5);
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-xl);
-    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
 }
 
-.project-section:hover {
-    border-color: var(--border-strong);
+.project-section:last-child {
+    border-bottom: none;
 }
 
 .section-content p {
@@ -2069,16 +2064,11 @@ html.js [data-reveal].is-visible {
     display: flex;
     gap: var(--space-3);
     padding: var(--space-4);
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
 
 .feature-card:hover {
-    border-color: var(--accent);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-glow);
 }
 
 .feature-number {
@@ -2117,16 +2107,14 @@ html.js [data-reveal].is-visible {
 }
 
 .screenshot-item {
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     transition: all var(--transition-base);
 }
 
 .screenshot-item:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
+    opacity: 0.85;
 }
 
 .screenshot-item img {
@@ -2161,14 +2149,10 @@ html.js [data-reveal].is-visible {
     align-items: center;
     text-align: center;
     padding: var(--space-4);
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
 
 .test-card:hover {
-    border-color: var(--accent);
     transform: translateY(-2px);
 }
 
@@ -2210,14 +2194,11 @@ html.js [data-reveal].is-visible {
     display: flex;
     gap: var(--space-4);
     padding: var(--space-4);
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
 
 .method-step:hover {
-    border-color: var(--accent);
+    opacity: 0.85;
 }
 
 .step-number {
@@ -2260,14 +2241,11 @@ html.js [data-reveal].is-visible {
     flex-direction: column;
     gap: var(--space-1);
     padding: var(--space-3);
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
     transition: all var(--transition-base);
 }
 
 .tech-item:hover {
-    border-color: var(--accent);
+    opacity: 0.85;
 }
 
 .tech-name {

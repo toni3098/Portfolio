@@ -39,6 +39,7 @@
             <button class="lightbox-prev" aria-label="Image précédente" data-lightbox-prev>‹</button>
             <button class="lightbox-next" aria-label="Image suivante" data-lightbox-next>›</button>
             <img src="" alt="" class="lightbox-img">
+            <div class="lightbox-caption" aria-live="polite"></div>
             <div class="lightbox-counter" aria-live="polite"></div>
         `;
         document.body.appendChild(lightbox);
@@ -72,6 +73,28 @@
             }
             .lightbox-img.loading {
                 opacity: 0.8;
+            }
+
+            /* Caption sous l'image */
+            .lightbox-caption {
+                position: fixed;
+                bottom: 60px;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 90vw;
+                color: #fff;
+                font-size: var(--fs-sm);
+                text-align: center;
+                padding: 8px 16px;
+                background: rgba(0,0,0,0.7);
+                border-radius: 6px;
+                z-index: 10002;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+            .lightbox-caption:not(:empty) {
+                opacity: 1;
             }
 
             /* Bouton fermer - en haut à droite, blanc */
@@ -151,7 +174,7 @@
             /* Compteur */
             .lightbox-counter {
                 position: fixed;
-                bottom: 30px;
+                bottom: 20px;
                 left: 50%;
                 transform: translateX(-50%);
                 color: var(--fg-secondary);
@@ -180,8 +203,13 @@
                     top: 15px;
                     right: 15px;
                 }
+                .lightbox-caption {
+                    bottom: 50px;
+                    font-size: var(--fs-xs);
+                    padding: 6px 12px;
+                }
                 .lightbox-counter {
-                    bottom: 15px;
+                    bottom: 10px;
                     font-size: 11px;
                 }
             }
@@ -212,6 +240,15 @@
                 lightboxImg.src = imgData.src;
                 lightboxImg.alt = imgData.alt || `Capture ${currentIndex + 1}`;
                 lightboxImg.classList.remove('loading');
+
+                // Afficher le caption
+                const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+                if (lightboxCaption && imgData.caption) {
+                    lightboxCaption.textContent = imgData.caption;
+                    lightboxCaption.style.display = 'block';
+                } else if (lightboxCaption) {
+                    lightboxCaption.style.display = 'none';
+                }
 
                 // Afficher le compteur
                 if (lightboxCounter) {

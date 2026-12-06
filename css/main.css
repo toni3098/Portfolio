@@ -2295,6 +2295,12 @@ html.js [data-reveal].is-visible {
     .tests-grid {
         grid-template-columns: 1fr;
     }
+
+    /* Hero role centering on screens ≤ 1024px */
+    .hero-role {
+        justify-content: center;
+        text-align: center;
+    }
 }
 
 @media (max-width: 768px) {

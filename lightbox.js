@@ -9,8 +9,8 @@
 
     // Initialiser la lightbox au DOMContentLoaded
     document.addEventListener('DOMContentLoaded', () => {
-        // Collecter toutes les images cliquables (data-lightbox attribute)
-        const clickableImages = document.querySelectorAll('img[data-lightbox]');
+        // Collecter toutes les images cliquables (data-lightbox attribute sur le lien parent)
+        const clickableImages = document.querySelectorAll('a[data-lightbox] img');
 
         if (clickableImages.length === 0) return;
 
@@ -33,56 +33,34 @@
             (window.i18n && window.i18n.currentLang === 'fr' ? 'Diaporama d\'images' : 'Image slideshow')
             : 'Image slideshow');
         lightbox.style.display = 'none';
+        lightbox.className = 'lightbox';
         lightbox.innerHTML = `
-            <div class="lightbox-bg" role="button" tabindex="0" data-lightbox-close></div>
-            <div class="lightbox-content" role="document">
-                <button class="lightbox-prev" aria-label="Image précédente" data-lightbox-prev></button>
-                <img src="" alt="" class="lightbox-img" style="max-width:90vw; max-height:80vh; display:block; margin:auto;">
-                <div class="lightbox-info">
-                    <div class="lightbox-counter" aria-live="polite"></div>
-                    <button class="lightbox-next" aria-label="Image suivante" data-lightbox-next></button>
-                </div>
-                <button class="lightbox-close" aria-label="Fermer" data-lightbox-close>×</button>
-            </div>
+            <button class="lightbox-close" aria-label="Fermer" data-lightbox-close>✕</button>
+            <button class="lightbox-prev" aria-label="Image précédente" data-lightbox-prev>‹</button>
+            <button class="lightbox-next" aria-label="Image suivante" data-lightbox-next>›</button>
+            <img src="" alt="" class="lightbox-img">
+            <div class="lightbox-counter" aria-live="polite"></div>
         `;
         document.body.appendChild(lightbox);
 
         // Styles injectés dynamiquement
         const style = document.createElement('style');
         style.textContent = `
-            .lightbox-bg {
+            /* Overlay principal - plein écran */
+            .lightbox {
                 position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: rgba(0,0,0,0.95);
-                z-index: 9999;
+                inset: 0;
+                background: rgba(0,0,0,0.98);
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
                 padding: 20px;
                 box-sizing: border-box;
-                backdrop-filter: blur(2px);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
             }
-            .lightbox-bg:focus-visible {
-                outline: 2px solid var(--accent);
-                outline-offset: 4px;
-            }
-            .lightbox-bg:focus-visible[data-lightbox-close] {
-                outline: none;
-            }
-            .lightbox-bg:active {
-                cursor: default;
-            }
-            .lightbox-content {
-                position: fixed;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                width: 100%;
-                max-width: 100%;
-                text-align: center;
-                z-index: 10001;
-                pointer-events: none;
-            }
+
             .lightbox-img {
                 max-width: 95vw;
                 max-height: 85vh;
@@ -90,66 +68,65 @@
                 background: var(--bg-primary);
                 border-radius: 8px;
                 box-shadow: 0 0 30px rgba(0,0,0,0.5);
-                pointer-events: auto;
                 transition: opacity 0.3s ease;
             }
             .lightbox-img.loading {
                 opacity: 0.8;
             }
-            .lightbox-info {
-                position: absolute;
-                bottom: 20px;
-                left: 0;
-                right: 0;
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-end;
-                width: 100%;
-                pointer-events: auto;
-            }
-            .lightbox-counter {
-                color: var(--fg-secondary);
-                font-size: var(--fs-xs);
-                margin-right: 20px;
-            }
+
+            /* Bouton fermer - en haut à droite, blanc */
             .lightbox-close {
-                position: absolute;
-                top: 20px;
+                position: fixed;
+                top: 30px;
                 right: 30px;
-                width: 40px;
-                height: 40px;
-                background: rgba(0,0,0,0.5);
+                width: 48px;
+                height: 48px;
+                background: #fff;
                 border: none;
                 border-radius: 50%;
-                color: #fff;
-                font-size: 24px;
+                color: #000;
+                font-size: 28px;
                 font-weight: bold;
                 cursor: pointer;
-                transition: background 0.2s;
-                pointer-events: auto;
+                transition: background 0.2s, color 0.2s, transform 0.2s;
                 z-index: 10002;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                line-height: 1;
             }
             .lightbox-close:hover,
             .lightbox-close:focus-visible {
                 background: var(--accent);
                 color: var(--bg-primary);
+                transform: scale(1.1);
             }
+            .lightbox-close:active {
+                transform: scale(0.95);
+            }
+
+            /* Boutons navigation - à gauche/droite, blancs */
             .lightbox-prev,
             .lightbox-next {
-                position: absolute;
+                position: fixed;
                 top: 50%;
                 transform: translateY(-50%);
-                width: 48px;
-                height: 48px;
-                background: rgba(0,0,0,0.5);
+                width: 56px;
+                height: 56px;
+                background: #fff;
                 border: none;
                 border-radius: 50%;
-                color: #fff;
-                font-size: 20px;
+                color: #000;
+                font-size: 24px;
                 cursor: pointer;
-                transition: background 0.2s;
-                pointer-events: auto;
+                transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
                 z-index: 10002;
+                box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                line-height: 1;
             }
             .lightbox-prev:hover,
             .lightbox-prev:focus-visible,
@@ -157,6 +134,12 @@
             .lightbox-next:focus-visible {
                 background: var(--accent);
                 color: var(--bg-primary);
+                transform: translateY(-50%) scale(1.1);
+                box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+            }
+            .lightbox-prev:active,
+            .lightbox-next:active {
+                transform: translateY(-50%) scale(0.95);
             }
             .lightbox-prev {
                 left: 20px;
@@ -164,25 +147,48 @@
             .lightbox-next {
                 right: 20px;
             }
+
+            /* Compteur */
+            .lightbox-counter {
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                color: var(--fg-secondary);
+                font-size: var(--fs-xs);
+                z-index: 10002;
+                pointer-events: none;
+            }
+
             @media (max-width: 768px) {
                 .lightbox-prev,
                 .lightbox-next {
-                    width: 40px;
-                    height: 40px;
-                    font-size: 16px;
+                    width: 48px;
+                    height: 48px;
+                    font-size: 20px;
+                }
+                .lightbox-prev {
+                    left: 10px;
+                }
+                .lightbox-next {
+                    right: 10px;
                 }
                 .lightbox-close {
-                    width: 36px;
-                    height: 36px;
-                    font-size: 18px;
+                    width: 44px;
+                    height: 44px;
+                    font-size: 24px;
                     top: 15px;
                     right: 15px;
                 }
+                .lightbox-counter {
+                    bottom: 15px;
+                    font-size: 11px;
+                }
             }
             @media (prefers-reduced-motion: reduce) {
-                .lightbox-bg,
                 .lightbox-prev,
-                .lightbox-next {
+                .lightbox-next,
+                .lightbox-close {
                     transition: none;
                 }
             }
@@ -191,7 +197,6 @@
 
         // État
         let currentIndex = 0;
-        let timeoutId = null;
 
         // Fonction pour montrer une image
         function showImage(index) {
@@ -200,7 +205,6 @@
 
             const lightboxImg = lightbox.querySelector('.lightbox-img');
             const lightboxCounter = lightbox.querySelector('.lightbox-counter');
-            const lightboxCaption = lightbox.querySelector('.lightbox-info');
 
             // Précharger l'image
             const img = new Image();
@@ -219,8 +223,8 @@
                     lightbox.querySelector('.lightbox-prev').style.display = 'none';
                     lightbox.querySelector('.lightbox-next').style.display = 'none';
                 } else {
-                    lightbox.querySelector('.lightbox-prev').style.display = 'block';
-                    lightbox.querySelector('.lightbox-next').style.display = 'block';
+                    lightbox.querySelector('.lightbox-prev').style.display = 'flex';
+                    lightbox.querySelector('.lightbox-next').style.display = 'flex';
                 }
             };
 
@@ -233,7 +237,7 @@
             img.src = imgData.src;
             lightboxImg.classList.add('loading');
 
-            // Mise à jour du focus clavier
+            // Mise à jour du focus piégé
             updateFocusTrap();
         }
 
@@ -266,7 +270,6 @@
         }
 
         // Événements sur la lightbox
-        const lightboxBg = lightbox.querySelector('.lightbox-bg');
         const closeBtn = lightbox.querySelector('[data-lightbox-close]');
         const prevBtn = lightbox.querySelector('[data-lightbox-prev]');
         const nextBtn = lightbox.querySelector('[data-lightbox-next]');
@@ -303,34 +306,41 @@
         }
 
         // Ouvrir la lightbox sur clic
+        // Attacher les événements aux liens parents
         clickableImages.forEach((img, idx) => {
-            img.setAttribute('tabindex', '0');
-            img.setAttribute('role', 'button');
-            img.setAttribute('aria-label', window.I18N ?
+            const link = img.closest('a[data-lightbox]');
+            if (!link) return;
+
+            link.setAttribute('tabindex', '0');
+            link.setAttribute('role', 'button');
+            link.setAttribute('aria-label', window.I18N ?
                 (window.i18n && window.i18n.currentLang === 'fr' ? `Accéder à l\'agrandissement de ${img.alt}` : `View enlarged image of ${img.alt}`)
                 : `View enlarged image of ${img.alt}`);
             img.style.cursor = 'zoom-in';
-            img.addEventListener('click', (e) => {
+
+            const openLightbox = (e) => {
                 window._lightboxLastFocus = document.activeElement;
                 e.preventDefault();
-                lightbox.style.display = 'block';
+                lightbox.style.display = 'flex';
                 document.body.style.overflow = 'hidden';
                 currentIndex = idx;
                 showImage(idx);
-            });
+            };
+
+            link.addEventListener('click', openLightbox);
 
             // Activation au clavier (Entrée ou Espace)
-            img.addEventListener('keydown', (e) => {
+            link.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    img.click();
+                    openLightbox(e);
                 }
             });
         });
 
-        // Fermer sur clic sur le fond
-        lightboxBg.addEventListener('click', (e) => {
-            if (e.target === lightboxBg) {
+        // Fermer sur clic sur le fond (overlay)
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
                 closeLightbox();
             }
         });
@@ -347,7 +357,7 @@
 
         // Navigation au clavier dans la lightbox
         document.addEventListener('keydown', (e) => {
-            if (lightbox.style.display !== 'block') return;
+            if (lightbox.style.display !== 'flex') return;
 
             if (e.key === 'Escape') {
                 closeLightbox();
@@ -367,13 +377,16 @@
 
         // Préchargement d'image lors du survol (pour fluidité)
         clickableImages.forEach(img => {
-            img.addEventListener('mouseenter', () => {
-                const src = img.getAttribute('src');
-                if (src) {
-                    const img = new Image();
-                    img.src = src;
-                }
-            });
+            const link = img.closest('a[data-lightbox]');
+            if (link) {
+                link.addEventListener('mouseenter', () => {
+                    const src = img.getAttribute('src');
+                    if (src) {
+                        const preloadImg = new Image();
+                        preloadImg.src = src;
+                    }
+                });
+            }
         });
     });
 })();
